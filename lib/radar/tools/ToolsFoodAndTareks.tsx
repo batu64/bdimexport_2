@@ -38,7 +38,6 @@ export function ToolFoodMrl({
   const [commodities, setCommodities] = useState<FoodExportCommodity[]>(initial.commodities);
   const [mrls, setMrls] = useState<EuPesticideMrl[]>(initial.mrls);
   const [alerts, setAlerts] = useState<FoodBorderAlert[]>(initial.alerts);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [selectedSlug, setSelectedSlug] = useState(initial.commodities[0]?.commodity_slug ?? "hazelnuts");
   const [substanceSearch, setSubstanceSearch] = useState("");
@@ -56,7 +55,6 @@ export function ToolFoodMrl({
       if (cm && cm.length > 0) setCommodities(cm);
       if (mr && mr.length > 0) setMrls(mr);
       if (al && al.length > 0) setAlerts(al);
-      if (cm || mr || al) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -97,19 +95,6 @@ export function ToolFoodMrl({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı EC DG SANTE v3.0 & FDA Havuzu Aktif", "Live EC DG SANTE v3.0 & FDA Pool Active", "Live-DG-SANTE-Datenbank aktiv", "实时欧盟DG SANTE农残库已同步")
-              : t4(locale, "Doğrulanmış DG SANTE MRL Verisi Hazır", "Verified DG SANTE MRL Dataset Ready", "Geprüfte DG-SANTE-Werte bereit", "官方农残MRL数据已就绪")}
-          </strong>{" "}
-          · {commodities.length} {t4(locale, "Ürün", "Crops", "Erzeugnisse", "农产品")} · {mrls.length} MRL
-        </span>
-        <span className={s.statusMeta}>EU 2019/1793 &amp; 2023/915</span>
-      </div>
-
       <div className={s.formGrid}>
         <div className={s.field}>
           <label className={s.label} htmlFor={`${uid}-crop`}>
@@ -288,7 +273,6 @@ export function ToolTareksCe({
   const uid = useId();
   const [regs, setRegs] = useState<TareksRegulation[]>(initial.regulations);
   const [mappings, setMappings] = useState<TareksHsMapping[]>(initial.mappings);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [search, setSearch] = useState("");
   const [selectedHs, setSelectedHs] = useState(initial.mappings[0]?.hs_prefix ?? "8539.52");
@@ -304,7 +288,6 @@ export function ToolTareksCe({
       if (!active) return;
       if (r && r.length > 0) setRegs(r);
       if (m && m.length > 0) setMappings(m);
-      if (r || m) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -355,19 +338,6 @@ export function ToolTareksCe({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı TAREKS (ÜGD 1..25) Havuzu Aktif", "Live TAREKS (ÜGD 1–25) Pool Active", "Live-TAREKS-Datenbank aktiv", "实时土耳其TAREKS法规库已连接")
-              : t4(locale, "Doğrulanmış ÜGD Tebliğ Matrisi Hazır", "Verified TAREKS Matrix Ready", "Geprüfte TAREKS-Matrix bereit", "官方TAREKS名录已就绪")}
-          </strong>{" "}
-          · {regs.length} {t4(locale, "ÜGD Tebliği", "Communiqués", "Mitteilungen", "项ÜGD公报")} · {mappings.length} GTİP/HS
-        </span>
-        <span className={s.statusMeta}>TR + EN + 简体中文</span>
-      </div>
-
       <div className={s.formGrid}>
         <div className={s.field}>
           <label className={s.label} htmlFor={`${uid}-srch`}>

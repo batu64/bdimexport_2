@@ -14,6 +14,8 @@ import it from "../messages/variants/it.json";
 import sv from "../messages/variants/sv.json";
 import no from "../messages/variants/no.json";
 import hu from "../messages/variants/hu.json";
+import da from "../messages/variants/da.json";
+import cs from "../messages/variants/cs.json";
 
 export type Channel = "telegram" | "whatsapp" | "email";
 
@@ -45,6 +47,8 @@ export const VARIANTS: Record<EnVariant, VariantConfig> = {
   sv: build("sv", "ltr", sv),
   no: build("no", "ltr", no),
   hu: build("hu", "ltr", hu),
+  da: build("da", "ltr", da),
+  cs: build("cs", "ltr", cs),
 };
 
 export type VariantPage = "home" | "sourcing" | "inspection";

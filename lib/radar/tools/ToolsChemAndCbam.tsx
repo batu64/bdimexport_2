@@ -37,7 +37,6 @@ export function ToolChemicalCas({
   const uid = useId();
   const [lists, setLists] = useState<ChemicalRegulatoryList[]>(initial.lists);
   const [chemicals, setChemicals] = useState<RegulatedChemical[]>(initial.chemicals);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [query, setQuery] = useState("");
   const [sectorFilter, setSectorFilter] = useState("all");
@@ -52,7 +51,6 @@ export function ToolChemicalCas({
       if (!active) return;
       if (l && l.length > 0) setLists(l);
       if (c && c.length > 0) setChemicals(c);
-      if (l || c) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -96,19 +94,6 @@ export function ToolChemicalCas({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı Kimyasal Mevzuat Havuzu Aktif", "Live Chemical Regulatory Pool Active", "Live-Chemikaliendatenbank aktiv", "实时受限化学品库已连接")
-              : t4(locale, "Doğrulanmış CAS/EC Veritabanı Hazır", "Verified CAS/EC Database Ready", "Geprüfte CAS/EG-Datenbank bereit", "验证CAS数据库已就绪")}
-          </strong>{" "}
-          · {chemicals.length} CAS · {lists.length} {t4(locale, "Küresel Liste", "Global Lists", "Regelwerke", "国际法规")}
-        </span>
-        <span className={s.statusMeta}>ACS Mod-10 &amp; EINECS Mod-11</span>
-      </div>
-
       <div className={s.formGrid}>
         <div className={s.field}>
           <label className={s.label} htmlFor={`${uid}-q`}>
@@ -240,7 +225,6 @@ export function ToolEuCbam({
   const uid = useId();
   const [schedule, setSchedule] = useState<CbamPhaseSchedule[]>(initial.schedule);
   const [goods, setGoods] = useState<CbamGood[]>(initial.goods);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [selectedCn, setSelectedCn] = useState(initial.goods[0]?.cn_code ?? "72142000");
   const [year, setYear] = useState(2026);
@@ -257,7 +241,6 @@ export function ToolEuCbam({
       if (!active) return;
       if (sc && sc.length > 0) setSchedule(sc);
       if (gd && gd.length > 0) setGoods(gd);
-      if (sc || gd) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -308,19 +291,6 @@ export function ToolEuCbam({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı AB CBAM (2026–2034) Veri Havuzu Aktif", "Live EU CBAM (2026–2034) Pool Active", "Live-EU-CBAM-Datenbank aktiv", "实时欧盟CBAM数据库已同步")
-              : t4(locale, "Doğrulanmış CBAM Katsayıları Hazır", "Verified CBAM Factors Ready", "Geprüfte CBAM-Faktoren bereit", "验证CBAM系数已就绪")}
-          </strong>{" "}
-          · {goods.length} CN/GTİP · EU 2023/956 &amp; 2025/2083
-        </span>
-        <span className={s.statusMeta}>50t De Minimis Active</span>
-      </div>
-
       <div className={s.formGrid}>
         <div className={s.field}>
           <label className={s.label} htmlFor={`${uid}-cn`}>

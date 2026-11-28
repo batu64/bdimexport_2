@@ -73,11 +73,11 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     metaTitle: "Ticaret Radarı: 8 Ücretsiz İthalat & İhracat Aracı",
     metaDesc:
       "ISO 668 konteyner/AQL, Çin USCC/IBAN doğrulama, REACH CAS kimyasal sorgu, AB CBAM karbon, DG SANTE MRL, TAREKS/CE, STA tarife ve Resmi Gazete GTİP radarı.",
-    eyebrow: "Canlı Ticaret İstihbarat Portalı · 8 Doğrulanmış Resmi Veritabanı · 995 Kayıt",
+    eyebrow: "Dış Ticaret İstihbarat Portalı · Resmi Mevzuat & Mühendislik Araçları",
     h1: "Dış Ticaret Radarı: Canlı İthalat, İhracat ve Mevzuat Araçları",
-    lead: "Kapora göndermeden veya konteyner mühürlemeden önce resmi hükümet API'leri (AB TARIC, DG SANTE, UK Tariff, USITC, ECHA, ISO ve T.C. Ticaret Bakanlığı tebliğleri) ile doğrulanmış 8 canlı veritabanı üzerinde ücretsiz sorgulama ve simülasyon yapın.",
-    liveBadge: "Canlı Veri Havuzu: radar-api.bdimexport.com",
-    recordsLabel: "doğrulanmış kayıt",
+    lead: "Kapora göndermeden veya konteyner mühürlemeden önce resmi hükümet bültenleri (AB TARIC, DG SANTE, UK Tariff, USITC, ECHA, ISO ve T.C. Ticaret Bakanlığı tebliğleri) ile uyumlu 8 aracımız üzerinde ücretsiz sorgulama ve simülasyon yapın.",
+    liveBadge: "",
+    recordsLabel: "",
     openToolLabel: "Aracı Aç ve Sorgula",
     extraCalcTitle: "Çin Gümrük Vergisi, İGV ve Gözetim Hesaplayıcı",
     extraCalcDesc: "CIF matrahı, İlave Gümrük Vergisi (İGV), gözetim kıymet farkı ve indirilemeyecek KDV maliyet simülatörü.",
@@ -88,11 +88,11 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     ctaPrimaryHref: "/rfq",
     ctaSecondaryLabel: "Ticari İstihbarat Hizmeti",
     ctaSecondaryHref: "/ticari-istihbarat",
-    faqTitle: "Ticaret Radarı Veritabanları Hakkında Sık Sorulan Sorular",
+    faqTitle: "Dış Ticaret Radarı Araçları Hakkında Sık Sorulan Sorular",
     faq: [
       {
-        q: "Ticaret Radarı araçlarındaki veriler hangi resmi kaynaklardan besleniyor?",
-        a: "Tüm 8 modül; Avrupa Komisyonu DG SANTE v3.0, AB Kuzey İrlanda TARIC (XI) API, İngiltere UK Global Tariff API, ABD USITC HTS & openFDA, ECHA REACH SVHC, ISO 668 / ISO 2859-1 / ISO 13616, Çin GB 32100-2015 ve T.C. Ticaret Bakanlığı ÜGD / Resmi Gazete kaynaklarından matematiksel sağlama testleriyle (4.769 kontrol) doğrulanarak PocketBase (radar-api.bdimexport.com) üzerinde sunulur.",
+        q: "Ticaret Radarı araçlarındaki veriler hangi resmi kaynaklara dayanıyor?",
+        a: "Tüm 8 modül; Avrupa Komisyonu DG SANTE, AB TARIC, İngiltere UK Global Tariff, ABD USITC HTS & openFDA, ECHA REACH SVHC, ISO 668 / ISO 2859-1 / ISO 13616, Çin GB 32100-2015 ve T.C. Ticaret Bakanlığı ÜGD / Resmi Gazete mevzuat kaynakları esas alınarak sunulur.",
       },
       {
         q: "GTİP, CAS numarası veya pestisit limiti değiştiğinde bildirim alabilir miyim?",
@@ -100,7 +100,7 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
       },
       {
         q: "Neden 12 haneli bağlayıcı vergi beyannamesi yerine ön fizibilite ve arbitraj sunuluyor?",
-        a: "Resmi gümrük tahakkuku tescil günündeki döviz kuru, menşe şahadetnamesi ve gümrük müşaviri beyanıyla kesinleşir. Portalımız sipariş öncesi %99 doğrulukla riskleri, TAREKS şartlarını, CBAM karbon yükünü ve Çin-Türkiye tarife farkını görmenizi sağlar.",
+        a: "Resmi gümrük tahakkuku tescil günündeki döviz kuru, menşe şahadetnamesi ve gümrük müşaviri beyanıyla kesinleşir. Portalımız sipariş öncesi TAREKS şartlarını, CBAM karbon yükünü ve Çin-Türkiye tarife farkını hızla görmenizi sağlar.",
       },
     ],
   },
@@ -109,11 +109,11 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     metaTitle: "Trade Intelligence Tools: 8 Live B2B Calculators",
     metaDesc:
       "Free B2B trade intelligence tools: ISO 668 container & AQL calculator, China USCC/IBAN verifier, REACH SVHC CAS checker, EU CBAM, Pesticide MRL & Tariff Radar.",
-    eyebrow: "Live Trade Intelligence Portal · 8 Verified Government & ISO Databases · 995 Records",
+    eyebrow: "B2B Trade Intelligence Portal · Official Customs & QC Calculators",
     h1: "B2B Trade Intelligence Tools, Verifiers & Tariff Calculators",
-    lead: "Run instant pre-shipment checks powered by live EU TARIC, UK Global Tariff, USITC HTS, EC DG SANTE, ECHA SVHC, China GB 32100-2015, and ISO standards before wiring a deposit or sealing a container.",
-    liveBadge: "Live API Connected: radar-api.bdimexport.com",
-    recordsLabel: "verified records",
+    lead: "Run instant pre-shipment checks powered by official EU TARIC, UK Global Tariff, USITC HTS, EC DG SANTE, ECHA SVHC, China GB 32100-2015, and ISO standards before wiring a deposit or sealing a container.",
+    liveBadge: "",
+    recordsLabel: "",
     openToolLabel: "Launch Interactive Tool",
     extraCalcTitle: "US Division Dual-Hub Tariff & Landed Cost Desk",
     extraCalcDesc: "Side-by-side US Section 301 (China) vs. Türkiye MFN 10-digit HTS procurement modeling by BDIMEXPORT LLC.",
@@ -124,11 +124,11 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     ctaPrimaryHref: "/en/rfq",
     ctaSecondaryLabel: "Container Loading QC",
     ctaSecondaryHref: "/en/services/container-loading",
-    faqTitle: "Frequently Asked Questions About Our Trade Intelligence Databases",
+    faqTitle: "Frequently Asked Questions About Our Trade Intelligence Tools",
     faq: [
       {
         q: "Where does Bdimexport source the data behind these 8 tools?",
-        a: "Every dataset is deterministically verified (4,769 automated checks) against primary sources: EU TARIC (XI API v2), UK Trade Tariff API v2, USITC REST API, EC DG SANTE Pesticide Data Lake v3.0, US openFDA, ECHA Candidate List, ISO 668 / 2859-1 / 13616, China GB 32100-2015, and Turkish Ministry of Trade Communiqués.",
+        a: "Every calculator and verifier is aligned with primary regulatory sources: EU TARIC, UK Trade Tariff, USITC HTS, EC DG SANTE Pesticide Residues, US openFDA, ECHA Candidate List, ISO 668 / 2859-1 / 13616, China GB 32100-2015, and Turkish Ministry of Trade Communiqués.",
       },
       {
         q: "Are checksum verifications for China USCC, IBAN, and CAS numbers executed mathematically?",
@@ -145,11 +145,11 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     metaTitle: "Außenhandels-Tools: 8 Live-Zoll- & QC-Rechner",
     metaDesc:
       "Kostenlose B2B-Import-Tools für DACH: Container- & AQL-Rechner, China-USCC/IBAN-Prüfung, REACH-CAS-Check, EU-CBAM-Rechner, Pestizid-MRL & A.TR-Zoll-Radar.",
-    eyebrow: "Live-Handelsintelligenz · 8 Verifizierte Behörden- & ISO-Datenbanken · 995 Datensätze",
+    eyebrow: "B2B-Handelsintelligenz · Zoll-, Compliance- & Qualitätsrechner",
     h1: "Interaktive Außenhandels-, Zoll- und Qualitätskontroll-Tools",
-    lead: "Prüfen Sie Containerladung, AQL-Stichproben nach ISO 2859-1, Lieferanten-Handelsregister (China USCC / IBAN), REACH-SVHC-Stoffe, EU-CBAM-Kosten und A.TR-Zollvorteile live vor Ihrer Bestellung.",
-    liveBadge: "Live-Datenbank aktiv: radar-api.bdimexport.com",
-    recordsLabel: "geprüfte Einträge",
+    lead: "Prüfen Sie Containerladung, AQL-Stichproben nach ISO 2859-1, Lieferanten-Handelsregister (China USCC / IBAN), REACH-SVHC-Stoffe, EU-CBAM-Kosten und A.TR-Zollvorteile direkt vor Ihrer Bestellung.",
+    liveBadge: "",
+    recordsLabel: "",
     openToolLabel: "Tool öffnen",
     extraCalcTitle: "DACH Zoll- & A.TR-Ratgeber (Türkei vs. China)",
     extraCalcDesc: "Praxisleitfaden zu A.TR-Warenverkehrsbescheinigung, Einfuhrumsatzsteuer, Antidumping und CBAM.",
@@ -164,7 +164,7 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     faq: [
       {
         q: "Aus welchen Quellen stammen die Zollsätze, MRL-Werte und CBAM-Faktoren?",
-        a: "Alle 8 Module basieren auf amtlichen Primärquellen (EU TARIC XI API, EC DG SANTE v3.0, ECHA REACH-Kandidatenliste, EU-Verordnung 2023/956 & 2025/2083 sowie ISO 668 / 2859-1 / 13616) und werden über unsere PocketBase-Instanz live bereitgestellt.",
+        a: "Alle 8 Module basieren auf amtlichen Primärquellen (EU TARIC, EC DG SANTE, ECHA REACH-Kandidatenliste, EU-Verordnung 2023/956 & 2025/2083 sowie ISO 668 / 2859-1 / 13616).",
       },
       {
         q: "Sind die Tools für Einkäufer in Deutschland, Österreich und der Schweiz kostenlos?",
@@ -177,11 +177,11 @@ export const RADAR_HUB_COPY: Record<RadarLocale, RadarHubLocaleCopy> = {
     metaTitle: "外贸智能工具箱：8大海关与验货在线查询系统｜Bdimexport",
     metaDesc:
       "免费B2B外贸合规与计算工具：土耳其TAREKS/CE认证向导、集装箱CBM与AQL抽样计算器、18位统一信用代码与IBAN核验、欧盟CBAM碳关税、REACH查询与关税雷达。",
-    eyebrow: "实时外贸合规与数据雷达 · 8大官方验证数据库 · 995条权威记录",
+    eyebrow: "外贸合规与工程测算中心 · 8大在线实用工具",
     h1: "中土双枢纽外贸合规、清关与装柜在线工具箱",
     lead: "发货前免费核查：出口土耳其 TAREKS/ÜGD 检验与中英文工厂装柜清单、ISO 668 集装箱排柜与 AQL 验货抽样、欧盟 CBAM 碳税、REACH 限用化学物质及中土欧美关税对比。",
-    liveBadge: "实时数据库已连接：radar-api.bdimexport.com",
-    recordsLabel: "条验证数据",
+    liveBadge: "",
+    recordsLabel: "",
     openToolLabel: "立即打开工具",
     extraCalcTitle: "中国企业出口土耳其清关、TAREKS认证与本地获客指南",
     extraCalcDesc: "详解土耳其海关流程、CE/TSE测试、本地客户实地拜访促单与合规代收货款方案。",
@@ -1101,7 +1101,7 @@ export const RADAR_TOOLS: RadarToolDefinition[] = [
         h1: "GTİP Bazlı Resmi Gazete, Anti-Damping, Gözetim ve Küresel Tarife Alarm Radarı",
         lead: "Türkiye Resmi Gazete, AB EUR-Lex, İngiltere UK Trade Tariff ve ABD Federal Register bültenlerinde yayınlanan ve uzman onayından geçen İGV, gözetim kıymeti, anti-damping ve tarife kontenjanı kararlarını GTİP kodunuza göre filtreleyin ve ücretsiz alarm kurun.",
         geoCapsule:
-          "Otomatik resmi gazete tarayıcımız (T.C. Resmi Gazete, EUR-Lex, UK Tariff Notices ve US Federal Register API) gümrük tebliğlerini günlük tarar; sıfır halüsinasyon kuralı gereği yalnızca yönetici onayından (`approval_status = approved`) geçen doğrulanmış kararlar canlı akışta yayınlanır.",
+          "T.C. Resmi Gazete, EUR-Lex, UK Tariff Notices ve US Federal Register resmi bültenlerindeki gümrük tebliğleri düzenli taranır ve uzman doğrulamasından geçen kararlar yayınlanır.",
         authorityLabel: "T.C. Resmi Gazete · AB EUR-Lex · UK HMRC · US Federal Register",
         ctaServiceLabel: "GTİP & Mevzuat Ön Analiz Talebi Oluştur",
         ctaServiceHref: "/rfq",
@@ -1113,7 +1113,7 @@ export const RADAR_TOOLS: RadarToolDefinition[] = [
         faq: [
           {
             q: "Otomatik taranan Resmi Gazete kararları neden doğrudan değil onay sonrası yayınlanıyor?",
-            a: "Gümrük tebliğlerinde ek tablo ve dipnot istisnaları kritik olduğundan, günlük tarayıcı kararları taslak kuyruğuna düşürür; 30 saniyelik uzman doğrulaması sonrası onaylanan kayıtlar canlı radara ve abonelere açılır.",
+            a: "Gümrük tebliğlerinde ek tablo ve dipnot istisnaları kritik olduğundan, kararlar dış ticaret uzmanlarımızın kontrolünden geçtikten sonra radara ve abonelere açılır.",
           },
           {
             q: "Kendi GTİP kodlarım için ücretsiz e-posta / WhatsApp alarmı nasıl kurarım?",
@@ -1131,7 +1131,7 @@ export const RADAR_TOOLS: RadarToolDefinition[] = [
         h1: "Live HS-Code Official Gazette, Anti-Dumping & Trade Remedy Alert Radar",
         lead: "Filter human-verified trade remedies, Section 301 updates, EU/TR anti-dumping notices, surveillance thresholds, and tariff quotas across Türkiye, the EU, the UK, and the United States—and subscribe your HS codes for alerts.",
         geoCapsule:
-          "Monitors 4 primary government feeds (Turkish Official Gazette, EU EUR-Lex Official Journal, UK Trade Tariff Notices, and US Federal Register REST API) behind an admin verification gate (`approval_status = approved`).",
+          "Monitors 4 primary government feeds (Turkish Official Gazette, EU EUR-Lex Official Journal, UK Trade Tariff Notices, and US Federal Register) with specialist verification prior to publication.",
         authorityLabel: "TR Official Gazette · EU EUR-Lex · UK HMRC · US Federal Register",
         ctaServiceLabel: "Subscribe or Request 72h HS Intelligence",
         ctaServiceHref: "/en/services/commercial-intelligence",
@@ -1157,7 +1157,7 @@ export const RADAR_TOOLS: RadarToolDefinition[] = [
         h1: "Zolltarif-, Antidumping- und Amtsblatt-Änderungsradar (EU, Türkei, UK, USA)",
         lead: "Filtern Sie fachlich geprüfte Bekanntmachungen aus dem EU-Amtsblatt (EUR-Lex), dem türkischen Staatsanzeiger (Resmi Gazete), UK HMRC und dem US Federal Register nach Ihrer Zolltarifnummer.",
         geoCapsule:
-          "Tägliches Monitoring amtlicher Zollpublikationen (EUR-Lex, Resmi Gazete, UK Tariff Notices, US Federal Register) mit redaktioneller Freigabeschranke (`approval_status = approved`).",
+          "Laufendes Monitoring amtlicher Zollpublikationen (EUR-Lex, Resmi Gazete, UK Tariff Notices, US Federal Register) mit fachlicher Prüfung vor Veröffentlichung.",
         authorityLabel: "EU EUR-Lex · TR Resmi Gazete · UK HMRC · US Federal Register",
         ctaServiceLabel: "Individuelle Zolltarif-Prüfung anfragen",
         ctaServiceHref: "/de/anfrage",

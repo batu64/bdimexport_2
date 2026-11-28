@@ -143,6 +143,16 @@
       "",
       "services/sourcing",
       "services/inspection"
+    ],
+    "da": [
+      "",
+      "services/sourcing",
+      "services/inspection"
+    ],
+    "cs": [
+      "",
+      "services/sourcing",
+      "services/inspection"
     ]
   }
 }

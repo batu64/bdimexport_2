@@ -42,11 +42,13 @@ export const SUPPORTED_BCP47 = [
   "sv",
   "no",
   "hu",
+  "da",
+  "cs",
 ] as const;
 
 export const AREA_SERVED_COUNTRIES = [
   "TR", "US", "GB", "DE", "AT", "CH", "FR", "NL", "BE", "IT", "ES",
-  "PL", "RO", "FI", "SE", "NO", "DK", "HU", "AL", "AE", "SA", "QA", "KW", "CN",
+  "PL", "RO", "FI", "SE", "NO", "DK", "HU", "CZ", "AL", "AE", "SA", "QA", "KW", "CN",
   "LY", "JO", "IQ", "EG", "DZ", "TN", "SN", "MZ", "GH", "CI", "KE", "TZ", "NG", "ZA",
 ] as const;
 

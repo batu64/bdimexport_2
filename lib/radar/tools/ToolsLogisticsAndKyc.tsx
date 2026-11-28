@@ -46,7 +46,6 @@ export function ToolContainerAql({
   const [containers, setContainers] = useState<ContainerSpec[]>(initial.containers);
   const [lotCodes, setLotCodes] = useState<AqlLotCode[]>(initial.lotCodes);
   const [plans, setPlans] = useState<AqlSamplingPlan[]>(initial.samplingPlans);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [tab, setTab] = useState<"cbm" | "aql">("cbm");
 
@@ -76,7 +75,6 @@ export function ToolContainerAql({
       if (c && c.length > 0) setContainers(c);
       if (l && l.length > 0) setLotCodes(l);
       if (p && p.length > 0) setPlans(p);
-      if (c || l || p) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -138,19 +136,6 @@ export function ToolContainerAql({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı PocketBase Bağlantısı Aktif", "Live PocketBase Sync Active", "Live-Datenbank aktiv", "实时数据库已同步")
-              : t4(locale, "Doğrulanmış Veri Havuzu Hazır", "Verified Dataset Ready", "Geprüfter Datensatz aktiv", "官方验证数据已就绪")}
-          </strong>{" "}
-          · ISO 668 ({containers.length}) &amp; ISO 2859-1 ({plans.length})
-        </span>
-        <span className={s.statusMeta}>radar-api.bdimexport.com</span>
-      </div>
-
       <div className={s.tabs} role="tablist">
         <button
           type="button"
@@ -416,7 +401,6 @@ export function ToolSupplierRegistry({
   const [cnRegions, setCnRegions] = useState<CnUsccRegion[]>(initial.cnRegions);
   const [rules, setRules] = useState<SupplierRegistryRule[]>(initial.registryRules);
   const [ibanRules, setIbanRules] = useState<IbanCountryRule[]>(initial.ibanRules);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [tab, setTab] = useState<"tax" | "iban">("tax");
   const [selectedRuleCode, setSelectedRuleCode] = useState("CN_USCC");
@@ -448,7 +432,6 @@ export function ToolSupplierRegistry({
       if (reg && reg.length > 0) setCnRegions(reg);
       if (rl && rl.length > 0) setRules(rl);
       if (ib && ib.length > 0) setIbanRules(ib);
-      if (reg || rl || ib) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -492,19 +475,6 @@ export function ToolSupplierRegistry({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı Sicil & IBAN Havuzu Aktif", "Live Registry & IBAN Pool Active", "Live-Registerdatenbank aktiv", "实时工商与IBAN核验库已连接")
-              : t4(locale, "Doğrulanmış Sicil Kuralları Hazır", "Verified Registry Rules Ready", "Geprüfte Registerregeln bereit", "验证规则已就绪")}
-          </strong>{" "}
-          · {cnRegions.length} CN {t4(locale, "Bölge", "Regions", "Regionen", "行政区")} · {rules.length} {t4(locale, "Sicil Kuralı", "Tax Rules", "Registerregeln", "税号规则")} · {ibanRules.length} {t4(locale, "Ülke", "Countries", "Länder", "国家")}
-        </span>
-        <span className={s.statusMeta}>radar-api.bdimexport.com</span>
-      </div>
-
       <div className={s.tabs} role="tablist">
         <button
           type="button"

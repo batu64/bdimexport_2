@@ -1,0 +1,29 @@
+{
+  "label": "Dansk",
+  "channels": [
+    { "id": "email", "text": "E-mail" },
+    { "id": "whatsapp", "text": "WhatsApp" }
+  ],
+  "ctaNote": "Gratis tilbud inden for 24 timer · Priser i DKK/EUR",
+  "tagline": "B2B-indkøb, pladebearbejdning og kvalitetskontrol fra Tyrkiet og Kina",
+  "home": "Forside",
+  "navLabel": "Menu",
+  "switcherLabel": "Sprog",
+  "contact": {
+    "title": "Kontakt os",
+    "body": "Vores primære kanal for danske indkøbere er e-mail med WhatsApp som hurtig backup. Send produktspecifikation, CAD-tegning eller fabriksadresse i Tyrkiet eller Kina — vi svarer inden for 24 timer i EUR eller DKK (+45-format)."
+  },
+  "sourcing": { "label": "Indkøb (TR & CN)" },
+  "inspection": { "label": "Containerkontrol" },
+  "skip": "Gå til indhold",
+  "crumbs": "Brødkrummer",
+  "menuOpen": "Åbn menu",
+  "menuClose": "Luk menu",
+  "insights": "Artikler",
+  "toc": "På denne side",
+  "read": "Læs",
+  "languages": "Sprog",
+  "rights": "Alle rettigheder forbeholdes.",
+  "insightsLead": "Praktiske guider til indkøb og underleverandørproduktion i Tyrkiet og Kina.",
+  "insightsEmpty": "Ingen publicerede artikler endnu. Nye vejledninger vises her efter gennemgang."
+}

@@ -100,7 +100,6 @@ export function RadarHubPage({ locale }: { locale: RadarLocale }) {
   const home = LOCALE_HOME[locale];
   const hubPath = RADAR_HUB_PATHS[locale];
   const url = `${SITE_URL}${hubPath}`;
-  const registry = loadRegistrySummary();
 
   const graph: object[] = [
     ...masterOrganizationNodes(),
@@ -164,12 +163,6 @@ export function RadarHubPage({ locale }: { locale: RadarLocale }) {
         eyebrow={c.eyebrow}
         title={c.h1}
         lead={c.lead}
-        meta={
-          <span className="chip">
-            <Database aria-hidden="true" className="chip-icon" />
-            {c.liveBadge} · {registry.totalRecords} {c.recordsLabel}
-          </span>
-        }
         actions={
           <>
             <Button href={c.ctaPrimaryHref} variant="primary" size="lg" arrow>
@@ -203,9 +196,6 @@ export function RadarHubPage({ locale }: { locale: RadarLocale }) {
                 <div>
                   <div className={s.toolCardMeta}>
                     <span>{tc.authorityLabel}</span>
-                    <strong>
-                      {tool.recordCount} {c.recordsLabel}
-                    </strong>
                   </div>
                   <div style={{ marginBlockStart: "var(--s-3)" }}>
                     <Link href={href} className={s.primaryBtn} data-clarity-event={`radar_hub_open_${tool.id}_${locale}`}>
@@ -284,20 +274,6 @@ export function RadarToolPage({ locale, slug }: { locale: RadarLocale; slug: str
       provider: { "@id": ORG_ID },
       isPartOf: { "@id": WEBSITE_ID },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
-    {
-      "@type": "Dataset",
-      "@id": `${url}#dataset`,
-      name: `${copy.shortTitle} — Verified Dataset (${tool.moduleCode})`,
-      description: copy.geoCapsule,
-      url,
-      inLanguage: home.inLang,
-      creator: { "@id": ORG_ID },
-      distribution: {
-        "@type": "DataDownload",
-        encodingFormat: "application/json",
-        contentUrl: `${RADAR_API_BASE}/api/collections/${tool.collections[0]}/records`,
-      },
     },
     {
       "@type": "BreadcrumbList",

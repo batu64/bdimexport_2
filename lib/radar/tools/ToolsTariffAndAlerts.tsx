@@ -6,7 +6,6 @@ import { fetchRadarCollection } from "../api";
 import RadarSubscribeCard from "../RadarSubscribeCard";
 import type {
   CorridorTariffBenchmark,
-  GazetteMonitorSource,
   RadarLocale,
   RadarToolDataMap,
   RegulatoryAlert,
@@ -36,7 +35,6 @@ export function ToolFtaTariff({
   const uid = useId();
   const [agreements, setAgreements] = useState<TradeAgreement[]>(initial.agreements);
   const [benchmarks, setBenchmarks] = useState<CorridorTariffBenchmark[]>(initial.benchmarks);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [tab, setTab] = useState<"arbitrage" | "fta">("arbitrage");
   const [selectedBench, setSelectedBench] = useState(initial.benchmarks[0]?.benchmark_key ?? "knitted_cotton_tshirt");
@@ -53,7 +51,6 @@ export function ToolFtaTariff({
       if (!active) return;
       if (ag && ag.length > 0) setAgreements(ag);
       if (bm && bm.length > 0) setBenchmarks(bm);
-      if (ag || bm) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -118,19 +115,6 @@ export function ToolFtaTariff({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı AB TARIC, UK Tariff & USITC Verisi Aktif", "Live EU TARIC, UK Tariff & USITC Active", "Live-TARIC-, UK- & US-Zolldaten aktiv", "实时欧美英官方关税库已连接")
-              : t4(locale, "Doğrulanmış Tarife & STA Verisi Hazır", "Verified Tariff & FTA Data Ready", "Geprüfte Zolltarifdaten bereit", "官方关税与自贸协定数据已就绪")}
-          </strong>{" "}
-          · {benchmarks.length} {t4(locale, "10 Hane GTİP", "10-Digit HS", "10-stellige KN", "项10位HS商品")} · {agreements.length} STA/FTA
-        </span>
-        <span className={s.statusMeta}>EU XI API · UK API · USITC</span>
-      </div>
-
       <div className={s.tabs} role="tablist">
         <button
           type="button"
@@ -299,23 +283,16 @@ export function ToolGtipAlerts({
   initial: RadarToolDataMap["gtip-alerts"];
 }) {
   const uid = useId();
-  const [sources, setSources] = useState<GazetteMonitorSource[]>(initial.sources);
   const [alerts, setAlerts] = useState<RegulatoryAlert[]>(initial.alerts);
-  const [liveSynced, setLiveSynced] = useState(false);
 
   const [hsQuery, setHsQuery] = useState("");
   const [jurFilter, setJurFilter] = useState("ALL");
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      fetchRadarCollection<GazetteMonitorSource>("gazette_monitor_sources", { perPage: 20 }),
-      fetchRadarCollection<RegulatoryAlert>("regulatory_alerts", { perPage: 100, sort: "-published_date" }),
-    ]).then(([src, al]) => {
+    fetchRadarCollection<RegulatoryAlert>("regulatory_alerts", { perPage: 100, sort: "-published_date" }).then((al) => {
       if (!active) return;
-      if (src && src.length > 0) setSources(src);
       if (al && al.length > 0) setAlerts(al);
-      if (src || al) setLiveSynced(true);
     });
     return () => {
       active = false;
@@ -338,19 +315,6 @@ export function ToolGtipAlerts({
 
   return (
     <div className={s.shell}>
-      <div className={s.statusBar}>
-        <span>
-          <span className={s.statusDot} />
-          <strong>
-            {liveSynced
-              ? t4(locale, "Canlı Resmi Gazete & Küresel Mevzuat Akışı Aktif", "Live Official Gazette & Trade Remedy Stream Active", "Live-Amtsblatt-Feed aktiv", "实时官方公报预警流已同步")
-              : t4(locale, "Onaylı Mevzuat Kararları Hazır", "Approved Regulatory Notices Ready", "Geprüfte Bekanntmachungen bereit", "已审核官方公报记录就绪")}
-          </strong>{" "}
-          · {sources.length} {t4(locale, "Resmi Bülten", "Official Feeds", "Amtsblätter", "官方公报源")} · {alerts.length} {t4(locale, "Onaylı Karar", "Verified Alerts", "Meldungen", "条生效决议")}
-        </span>
-        <span className={s.statusMeta}>Admin Gate: approval_status = approved</span>
-      </div>
-
       <div className={s.formGrid2}>
         <div className={s.field}>
           <label className={s.label} htmlFor={`${uid}-hs`}>

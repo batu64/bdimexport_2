@@ -9,6 +9,12 @@ import { PACK_FI } from "./wave2-fi";
 import { PACK_SV } from "./wave2-sv";
 import { PACK_NO } from "./wave2-no";
 import { PACK_HU } from "./wave2-hu";
+import { PACK_NL } from "./wave3-nl";
+import { PACK_PL } from "./wave3-pl";
+import { PACK_IT } from "./wave3-it";
+import { PACK_RO } from "./wave3-ro";
+import { PACK_DA } from "./wave3-da";
+import { PACK_CS } from "./wave3-cs";
 import type { LocalePack } from "./pack-builder";
 import type { MetalLocale, MetalLocaleUi, MetalPageData, MetalPageKey, MetalTrack } from "./types";
 
@@ -24,6 +30,12 @@ const PACKS: LocalePack[] = [
   PACK_SV,
   PACK_NO,
   PACK_HU,
+  PACK_NL,
+  PACK_PL,
+  PACK_IT,
+  PACK_RO,
+  PACK_DA,
+  PACK_CS,
 ];
 
 const PACK_MAP = new Map<MetalLocale, LocalePack>(PACKS.map((p) => [p.locale, p]));

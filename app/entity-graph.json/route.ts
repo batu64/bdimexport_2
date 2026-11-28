@@ -23,7 +23,7 @@ export function GET(): Response {
       {
         "@type": "ItemList",
         "@id": `${SITE_URL}/#trade-intelligence-radar-tools`,
-        name: "Bdimexport Live Trade Intelligence Portal (8 Verified Databases via radar-api.bdimexport.com)",
+        name: "Bdimexport B2B Trade Intelligence Calculators & Compliance Verifiers",
         numberOfItems: RADAR_TOOLS.length,
         itemListElement: RADAR_TOOLS.map((t, idx) => ({
           "@type": "ListItem",

@@ -121,7 +121,7 @@ const homePages = [
   "en/us.html",
   "de.html",
   "zh.html",
-  ...["ru", "fr", "nl", "es", "ar", "fi", "sq", "pl", "ro", "it", "sv", "no", "hu"].map((v) => `en/${v}.html`),
+  ...["ru", "fr", "nl", "es", "ar", "fi", "sq", "pl", "ro", "it", "sv", "no", "hu", "da", "cs"].map((v) => `en/${v}.html`),
 ];
 const extractAlternates = (html) =>
   [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hrefLang="([^"]+)"[^>]*href="([^"]+)"/gi)]
@@ -293,7 +293,7 @@ console.log(`✔ Elektrik direği EN/AR/FR Topikal Kalesi doğrulandı: 3 Pillar
 // 7. Metal İşleme & Kesici Takımlar Topikal Kalesi + Sıfır Marka Sızıntısı Denetimi
 const metalXml = readOut("sitemaps/sitemap-metal.xml");
 const metalLocs = [...metalXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-assert.ok(metalLocs.length >= 99, `sitemap-metal.xml en az 99 URL içermeli (bulunan: ${metalLocs.length})`);
+assert.ok(metalLocs.length >= 165, `sitemap-metal.xml en az 165 URL içermeli (bulunan: ${metalLocs.length})`);
 const BRAND_LEAK_RE = /egetes|testa\s*teknik|wunders[aä]ge|wunder\s*s[aä]ge|fedecro|ismail\s*gen[cç]|555\s*590\s*40\s*52|532\s*473\s*47\s*86|232\s*254\s*06\s*06/i;
 for (const loc of metalLocs) {
   const rel = urlToOutPath(loc);
@@ -315,6 +315,12 @@ for (const hubRel of [
   "en/sv/platbearbetning.html",
   "en/no/platebearbeiding.html",
   "en/hu/femfeldolgozas.html",
+  "en/nl/plaatwerk.html",
+  "en/pl/obrobka-metali.html",
+  "en/it/lavorazione-lamiera.html",
+  "en/ro/prelucrare-metal.html",
+  "en/da/pladebearbejdning.html",
+  "en/cs/kovovyroba.html",
 ]) {
   assert.deepEqual(extractAlternates(readOut(hubRel)), metalHubRefAlt, `${hubRel}: metal hub hreflang karşılıklılığı bozuk!`);
 }

@@ -1,0 +1,29 @@
+{
+  "label": "Čeština",
+  "channels": [
+    { "id": "email", "text": "E-mail" },
+    { "id": "whatsapp", "text": "WhatsApp" }
+  ],
+  "ctaNote": "Bezplatná nabídka do 24 hodin · Ceny v EUR/CZK",
+  "tagline": "B2B nákup, kovovýroba a kontrola kvality z Turecka a Číny",
+  "home": "Úvod",
+  "navLabel": "Menu",
+  "switcherLabel": "Jazyk",
+  "contact": {
+    "title": "Kontaktujte nás",
+    "body": "Naším hlavním kanálem pro české nákupčí je e-mail a záložním kanálem WhatsApp. Zašlete výkres DXF/STEP, HS kód nebo adresu výrobce v Turecku či Číně — odpovíme do 24 hodin v EUR (+420 formát)."
+  },
+  "sourcing": { "label": "Nákup (TR & CN)" },
+  "inspection": { "label": "Kontrola kontejneru" },
+  "skip": "Přejít na obsah",
+  "crumbs": "Drobečková navigace",
+  "menuOpen": "Otevřít menu",
+  "menuClose": "Zavřít menu",
+  "insights": "Články",
+  "toc": "Na této stránce",
+  "read": "Číst",
+  "languages": "Jazyky",
+  "rights": "Všechna práva vyhrazena.",
+  "insightsLead": "Praktické příručky pro kooperační výrobu a dovoz z Turecka a Číny.",
+  "insightsEmpty": "Zatím nejsou publikovány žádné články. Nové příručky zde přibudou po kontrole."
+}
