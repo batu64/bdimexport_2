@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Building2, Megaphone, ShieldCheck, Store, Truck, type LucideIcon } from "lucide-react";
 import { renderVariantMd, tocFromHtml } from "@/lib/ui/md";
 import PageHeader from "@/lib/ui/PageHeader";
@@ -87,7 +88,6 @@ export function ZhServicePage({ slug }: { slug: string }) {
       { name: d.title, item: url },
     ].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })),
   });
-  // ilgili hizmetler: sıradaki 3 (5 hizmetten — 4'lü gruplama yok)
   const idx = ZH_SERVICES.findIndex((s) => s.slug === slug);
   const related = [1, 2, 3].map((k) => ZH_SERVICES[(idx + k) % ZH_SERVICES.length]).map((s) => ({ ...s, doc: readZhService(s.slug) })).filter((s) => s.doc);
   return (
@@ -116,6 +116,16 @@ export function ZhServicePage({ slug }: { slug: string }) {
             </Reveal>
           ))}
         </ul>
+        <div className="prose" style={{ marginBlockStart: "var(--s-6)" }}>
+          <p>
+            <strong>免费外贸合规与在线查询工具：</strong>{" "}
+            <Link href="/zh/tools">全部8大外贸工具箱</Link> ·{" "}
+            <Link href="/zh/tools/tuerqi-tareks-ce-renzheng-xiangdao">出口土耳其TAREKS/CE认证向导（含中文核对单）</Link> ·{" "}
+            <Link href="/zh/tools/jizhuangxiang-cbm-yu-aql-jisuanqi">集装箱CBM与AQL抽样计算器</Link> ·{" "}
+            <Link href="/zh/tools/zimao-xieding-atr-guanshui-leida">中土双枢纽欧美英关税对比雷达</Link> ·{" "}
+            <Link href="/zh/tools/gongyingshang-uscc-shuihao-iban-heyan">土耳其买家VKN税号与IBAN核验</Link>
+          </p>
+        </div>
       </Section>
       <section aria-label={dict.wechat.title} className="section">
         <div className="container">

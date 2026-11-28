@@ -15,7 +15,7 @@ export const localeConfig: Record<
 
 // EN varyantları: 10 yerelleştirilmiş alt-hub — içerikler ilgili dilde (<html lang="xx">) yazıldığı için
 // geçerli BCP-47 / ISO-639-1 dil etiketleri kullanılır (eski en-AR=Arjantin ve geçersiz en-SQ hataları giderildi).
-export const enVariants = ["ru", "fr", "nl", "es", "ar", "fi", "sq", "pl", "ro", "it"] as const;
+export const enVariants = ["ru", "fr", "nl", "es", "ar", "fi", "sq", "pl", "ro", "it", "sv", "no", "hu"] as const;
 export type EnVariant = (typeof enVariants)[number];
 
 export const enVariantHreflang: Record<EnVariant, string> = {
@@ -29,4 +29,7 @@ export const enVariantHreflang: Record<EnVariant, string> = {
   pl: "pl",
   ro: "ro",
   it: "it",
+  sv: "sv",
+  no: "no",
+  hu: "hu",
 };

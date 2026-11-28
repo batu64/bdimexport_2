@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileLastMod } from "@/lib/seo/lastmod";
+import { RADAR_TOOLS } from "@/lib/radar/catalog";
 import { listRatgeber } from "@/app/(de)/de/_lib/ratgeber";
 
 export const dynamic = "force-static";
@@ -18,6 +19,8 @@ export function GET(): Response {
     }
   }
   paths.push("de/vertrauen");
+  paths.push("de/tools");
+  for (const t of RADAR_TOOLS) paths.push(`de/tools/${t.locales.de.slug}`);
   const guides = listRatgeber();
   if (guides.length > 0) {
     paths.push("de/ratgeber");

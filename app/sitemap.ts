@@ -15,6 +15,8 @@ import { listZhInsights } from "@/app/(zh)/zh/_lib/insights";
 import { EN_POLE_SPOKES } from "@/lib/seo/poles-spokes-en";
 import { AR_POLE_SPOKES } from "@/lib/seo/poles-spokes-ar";
 import { FR_POLE_SPOKES } from "@/lib/seo/poles-spokes-fr";
+import { RADAR_TOOLS } from "@/lib/radar/catalog";
+import { getAllMetalSitemapEntries } from "@/lib/seo/metal/registry";
 
 const BASE = SITE_BASE;
 
@@ -44,6 +46,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "ihracat",
     "ihracat/pazarlar",
     "ticari-istihbarat",
+    "araclar",
+    ...RADAR_TOOLS.map((t) => `araclar/${t.locales.tr.slug}`),
     "rfq",
     "kvkk-riza",
     "ihracat/ucretsiz-destek-basvuru",
@@ -123,6 +127,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
   entries.push({ url: `${BASE}/de/vertrauen`, lastModified: stableMod, changeFrequency: "weekly", priority: 0.75 });
+  const deToolsCross = crossClusterAlternates("/de/tools");
+  entries.push({
+    url: `${BASE}/de/tools`,
+    lastModified: stableMod,
+    changeFrequency: "weekly",
+    priority: 0.85,
+    ...(deToolsCross ? { alternates: toMetadataAlternates(deToolsCross) } : {}),
+  });
+  for (const t of RADAR_TOOLS) {
+    const p = `/de/tools/${t.locales.de.slug}`;
+    const tc = crossClusterAlternates(p);
+    entries.push({
+      url: `${BASE}${p}`,
+      lastModified: stableMod,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      ...(tc ? { alternates: toMetadataAlternates(tc) } : {}),
+    });
+  }
   const deGuides = listRatgeber();
   if (deGuides.length > 0) {
     const cross = crossClusterAlternates("/de/ratgeber");
@@ -142,6 +165,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${BASE}/zh`, lastModified: stableMod, changeFrequency: "weekly", priority: 0.9, alternates: homeAlt });
   for (const slug of listServices("zh")) {
     entries.push({ url: `${BASE}/zh/services/${slug}`, lastModified: stableMod, changeFrequency: "weekly", priority: 0.75 });
+  }
+  const zhToolsCross = crossClusterAlternates("/zh/tools");
+  entries.push({
+    url: `${BASE}/zh/tools`,
+    lastModified: stableMod,
+    changeFrequency: "weekly",
+    priority: 0.85,
+    ...(zhToolsCross ? { alternates: toMetadataAlternates(zhToolsCross) } : {}),
+  });
+  for (const t of RADAR_TOOLS) {
+    const p = `/zh/tools/${t.locales.zh.slug}`;
+    const tc = crossClusterAlternates(p);
+    entries.push({
+      url: `${BASE}${p}`,
+      lastModified: stableMod,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      ...(tc ? { alternates: toMetadataAlternates(tc) } : {}),
+    });
   }
   const zhGuides = listZhInsights();
   if (zhGuides.length > 0) {
@@ -197,6 +239,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: stableMod,
       changeFrequency: "weekly",
       priority: 0.9,
+      alternates: { languages },
+    });
+  }
+
+  // Endüstriyel Metal İşleme & Kesici Takımlar Topikal Kalesi (Çok Dilli Hub + Spoke)
+  for (const { page, languages } of getAllMetalSitemapEntries()) {
+    entries.push({
+      url: `${BASE}${page.fullPath}`,
+      lastModified: stableMod,
+      changeFrequency: "weekly",
+      priority: page.slug === "" ? 0.9 : 0.85,
       alternates: { languages },
     });
   }

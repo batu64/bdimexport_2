@@ -5,6 +5,7 @@
 // K5: Eşdeğer ticari hizmet ve rehber merkezleri arasında tam karşılıklı çapraz-dil (TR <-> EN <-> DE <-> ZH) hreflang.
 import { locales, localeConfig, enVariants, enVariantHreflang, type Locale, type EnVariant } from "./i18n";
 import manifest from "./hreflang.manifest.json";
+import { RADAR_HUB_PATHS, RADAR_TOOLS } from "./radar/catalog";
 
 export const SITE_BASE = "https://bdimexport.com";
 const BASE = SITE_BASE;
@@ -40,6 +41,13 @@ const CROSS_LOCALE_CLUSTERS: CrossCluster[] = [
   { en: "/en/services/commercial-intelligence", tr: "/ithalat/ticari-istihbarat-uretici-dogrulama" },
   { en: "/en/rfq", tr: "/rfq" },
   { en: "/en/insights", tr: "/makaleler", de: "/de/ratgeber", zh: "/zh/insights" },
+  { en: RADAR_HUB_PATHS.en, tr: RADAR_HUB_PATHS.tr, de: RADAR_HUB_PATHS.de, zh: RADAR_HUB_PATHS.zh },
+  ...RADAR_TOOLS.map((t) => ({
+    en: `${RADAR_HUB_PATHS.en}/${t.locales.en.slug}`,
+    tr: `${RADAR_HUB_PATHS.tr}/${t.locales.tr.slug}`,
+    de: `${RADAR_HUB_PATHS.de}/${t.locales.de.slug}`,
+    zh: `${RADAR_HUB_PATHS.zh}/${t.locales.zh.slug}`,
+  })),
 ];
 
 export function crossClusterAlternates(routePath: string): AlternateSet | null {

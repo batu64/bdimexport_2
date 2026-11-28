@@ -372,7 +372,11 @@ export function ContentPage({ kind, slug }: { kind: Kind; slug: string }) {
           <div className="prose" style={{ marginBlockStart: "var(--s-6)" }}>
             {isExport ? (
               <p>
-                <strong>Hedef İhracat Ülke Koridorları &amp; Rehberler:</strong>{" "}
+                <strong>Canlı İhracat Radarı &amp; Ülke Koridorları:</strong>{" "}
+                <Link href="/araclar">Tüm Ticaret Radarı Araçları (8)</Link> ·{" "}
+                <Link href="/araclar/ab-cbam-karbon-vergisi-hesaplama">AB CBAM Karbon Vergisi Hesaplama</Link> ·{" "}
+                <Link href="/araclar/gida-pestisit-mrl-rasff-fda-radari">AB Pestisit MRL &amp; RASFF Radarı</Link> ·{" "}
+                <Link href="/araclar/sta-mense-ve-gumruk-tarife-radari">STA Menşe (A.TR/EUR.1) &amp; Tarife Radarı</Link> ·{" "}
                 {TR_EXPORT_CORRIDORS.map((c, idx) => (
                   <span key={c.slug}>
                     {idx > 0 ? " · " : ""}
@@ -384,7 +388,13 @@ export function ContentPage({ kind, slug }: { kind: Kind; slug: string }) {
               </p>
             ) : (
               <p>
-                <strong>İthalat Araçları &amp; Sektörel Rehberler:</strong>{" "}
+                <strong>Canlı İthalat Radarı &amp; Sektörel Rehberler:</strong>{" "}
+                <Link href="/araclar">Tüm Ticaret Radarı Araçları (8)</Link> ·{" "}
+                <Link href="/araclar/konteyner-cbm-ve-aql-hesaplama">Konteyner CBM &amp; AQL Hesaplama</Link> ·{" "}
+                <Link href="/araclar/tedarikci-sicil-uscc-vkn-iban-dogrulama">Çin USCC &amp; IBAN Doğrulama</Link> ·{" "}
+                <Link href="/araclar/tareks-ugd-ce-belge-sihirbazi">TAREKS &amp; CE Belge Sihirbazı</Link> ·{" "}
+                <Link href="/araclar/kimyasal-yasak-reach-svhc-cas-sorgulama">REACH/KKDİK CAS Sorgulama</Link> ·{" "}
+                <Link href="/araclar/gtip-resmi-gazete-mevzuat-alarmi">GTİP Resmi Gazete Alarmı</Link> ·{" "}
                 <Link href="/ithalat/cin-gumruk-vergisi-hesaplama">Çin Gümrük Vergisi &amp; Gözetim Hesaplama</Link> ·{" "}
                 <Link href="/ithalat/danismanlik-ucretleri">Danışmanlık &amp; Denetim Ücretleri</Link> ·{" "}
                 <Link href="/makaleler/kanton-fuari-ve-cinden-mal-getirme-rehberi">Kanton Fuarı &amp; Ürün Getirme Rehberi</Link>

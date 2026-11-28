@@ -57,6 +57,7 @@ const sitemaps = [
   "sitemaps/sitemap-markets.xml",
   "sitemaps/sitemap-de.xml",
   "sitemaps/sitemap-zh.xml",
+  "sitemaps/sitemap-metal.xml",
 ];
 let totalLocs = 0;
 for (const sm of sitemaps) {
@@ -120,7 +121,7 @@ const homePages = [
   "en/us.html",
   "de.html",
   "zh.html",
-  ...["ru", "fr", "nl", "es", "ar", "fi", "sq", "pl", "ro", "it"].map((v) => `en/${v}.html`),
+  ...["ru", "fr", "nl", "es", "ar", "fi", "sq", "pl", "ro", "it", "sv", "no", "hu"].map((v) => `en/${v}.html`),
 ];
 const extractAlternates = (html) =>
   [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hrefLang="([^"]+)"[^>]*href="([^"]+)"/gi)]
@@ -144,6 +145,42 @@ const mustAuditPages = [
   "en/wooden-utility-poles.html",
   "en/ar/wooden-utility-poles.html",
   "en/fr/wooden-utility-poles.html",
+  "araclar.html",
+  "araclar/konteyner-cbm-ve-aql-hesaplama.html",
+  "araclar/tedarikci-sicil-uscc-vkn-iban-dogrulama.html",
+  "araclar/kimyasal-yasak-reach-svhc-cas-sorgulama.html",
+  "araclar/ab-cbam-karbon-vergisi-hesaplama.html",
+  "araclar/gida-pestisit-mrl-rasff-fda-radari.html",
+  "araclar/tareks-ugd-ce-belge-sihirbazi.html",
+  "araclar/sta-mense-ve-gumruk-tarife-radari.html",
+  "araclar/gtip-resmi-gazete-mevzuat-alarmi.html",
+  "en/tools.html",
+  "en/tools/container-cbm-and-aql-calculator.html",
+  "en/tools/supplier-registry-uscc-iban-verifier.html",
+  "en/tools/chemical-reach-svhc-cas-checker.html",
+  "en/tools/eu-cbam-carbon-tax-calculator.html",
+  "en/tools/eu-pesticide-mrl-rasff-fda-radar.html",
+  "en/tools/turkey-tareks-ce-compliance-wizard.html",
+  "en/tools/fta-origin-and-tariff-arbitrage-radar.html",
+  "en/tools/hs-code-customs-gazette-alert-radar.html",
+  "de/tools.html",
+  "de/tools/container-cbm-und-aql-rechner.html",
+  "de/tools/lieferanten-handelsregister-uscc-iban-pruefung.html",
+  "de/tools/reach-svhc-rohs-cas-chemikalienpruefung.html",
+  "de/tools/eu-cbam-co2-grenzausgleich-rechner.html",
+  "de/tools/eu-pestizid-mrl-und-rasff-radar.html",
+  "de/tools/tuerkei-tareks-ce-konformitaetsassistent.html",
+  "de/tools/freihandelsabkommen-atr-zoll-radar.html",
+  "de/tools/zolltarif-amtsblatt-aenderungsradar.html",
+  "zh/tools.html",
+  "zh/tools/jizhuangxiang-cbm-yu-aql-jisuanqi.html",
+  "zh/tools/gongyingshang-uscc-shuihao-iban-heyan.html",
+  "zh/tools/huaxuepin-reach-rohs-cas-chaxun.html",
+  "zh/tools/oumeng-cbam-tanguanshui-jisuanqi.html",
+  "zh/tools/shipin-nongyao-mrl-rasff-leida.html",
+  "zh/tools/tuerqi-tareks-ce-renzheng-xiangdao.html",
+  "zh/tools/zimao-xieding-atr-guanshui-leida.html",
+  "zh/tools/haiguan-bianma-fagui-yujing-leida.html",
   "ithalat/cin-gumruk-vergisi-hesaplama.html",
   "ithalat/danismanlik-ucretleri.html",
   "ihracat/ihracat-danismanligi.html",
@@ -252,4 +289,34 @@ for (const pdf of [
   assert.ok(fs.existsSync(path.join(OUT, pdf)), `Eksik Teknik Katalog PDF: out/${pdf}`);
 }
 console.log(`✔ Elektrik direği EN/AR/FR Topikal Kalesi doğrulandı: 3 Pillar + ${poleSpokePages.length} Spoke + 3 PDF Katalog + VideoObject şeması`);
+
+// 7. Metal İşleme & Kesici Takımlar Topikal Kalesi + Sıfır Marka Sızıntısı Denetimi
+const metalXml = readOut("sitemaps/sitemap-metal.xml");
+const metalLocs = [...metalXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+assert.ok(metalLocs.length >= 99, `sitemap-metal.xml en az 99 URL içermeli (bulunan: ${metalLocs.length})`);
+const BRAND_LEAK_RE = /egetes|testa\s*teknik|wunders[aä]ge|wunder\s*s[aä]ge|fedecro|ismail\s*gen[cç]|555\s*590\s*40\s*52|532\s*473\s*47\s*86|232\s*254\s*06\s*06/i;
+for (const loc of metalLocs) {
+  const rel = urlToOutPath(loc);
+  const mh = readOut(rel);
+  const expectedCanonical = `${SITE}/${rel.replace(/\.html$/, "")}`;
+  assert.equal(mh.match(/<link rel="canonical" href="([^"]+)"/)?.[1], expectedCanonical, `${rel}: canonical hatalı`);
+  assert.equal((mh.replace(/<script[\s\S]*?<\/script>/g, "").match(/<h1[ >]/g) ?? []).length, 1, `${rel}: tek H1 olmalı`);
+  assert.ok(mh.includes("G-1PXMK93V3F") && mh.includes("zhsd81zz12"), `${rel}: GA4 veya Clarity eksik`);
+  assert.ok(mh.includes('"@type":"FAQPage"'), `${rel}: FAQPage şeması eksik`);
+  assert.ok(!BRAND_LEAK_RE.test(mh), `${rel}: HARİCİ/KARDEŞ MARKA VEYA TELEFON SIZINTISI TESPİT EDİLDİ!`);
+}
+const metalHubRefAlt = extractAlternates(readOut("en/metal-fabrication.html"));
+for (const hubRel of [
+  "metal-isleme.html",
+  "de/blechbearbeitung.html",
+  "en/fr/tolerie-industrielle.html",
+  "en/ar/metal-fabrication.html",
+  "en/fi/metallin-alihankinta.html",
+  "en/sv/platbearbetning.html",
+  "en/no/platebearbeiding.html",
+  "en/hu/femfeldolgozas.html",
+]) {
+  assert.deepEqual(extractAlternates(readOut(hubRel)), metalHubRefAlt, `${hubRel}: metal hub hreflang karşılıklılığı bozuk!`);
+}
+console.log(`✔ Metal & Kesici Takımlar Kalesi doğrulandı: ${metalLocs.length} sayfa · 0 marka/telefon sızıntısı · tam karşılıklı hreflang`);
 console.log("=== TÜM SEO + GEO + ABM KONTROLLERİ BAŞARIYLA GEÇTİ ===");

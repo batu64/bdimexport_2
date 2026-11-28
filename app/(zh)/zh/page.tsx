@@ -103,6 +103,29 @@ export default function ZhHomePage() {
         <Steps steps={h.process.steps} icons={STEP_ICON} numbered={false} media={<LoopVideo name="process-flow" lazy />} />
       </Section>
 
+      <Section id="gongjuxiang" tone="alt">
+        <Reveal>
+          <SectionHeader
+            id="gongjuxiang"
+            eyebrow="官方验证实时外贸数据库"
+            title="免费中土外贸合规、TAREKS认证与装柜计算工具"
+            lead="发货前免费核查土耳其TAREKS检验与中文工厂核对单、集装箱CBM与AQL抽样标准及欧美英关税差额。"
+            align="center"
+          />
+        </Reveal>
+        <ul role="list" className={s.services}>
+          {[
+            { title: "出口土耳其TAREKS/CE认证向导", href: "/zh/tools/tuerqi-tareks-ce-renzheng-xiangdao", desc: "按HS编码查询ÜGD公报、TSE/BTK查验风险，一键复制中文车间装柜核对清单。", Icon: ShieldCheck },
+            { title: "集装箱CBM装柜与AQL抽样计算器", href: "/zh/tools/jizhuangxiang-cbm-yu-aql-jisuanqi", desc: "测算20GP/40HQ实用体积、公路限重与ISO 2859-1允收/拒收标准。", Icon: Truck },
+            { title: "中土出口欧美英关税套利雷达", href: "/zh/tools/zimao-xieding-atr-guanshui-leida", desc: "对比中国直发（301关税/反倾销）与土耳其A.TR零关税同盟差额。", Icon: Search },
+          ].map((tl, i) => (
+            <Reveal as="li" key={tl.href} index={i}>
+              <Card title={tl.title} href={tl.href} description={tl.desc} icon={<tl.Icon />} more="立即使用" />
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
       <PartnerBand id="hezuo" badge={h.partners.badge} title={h.partners.title} empty={h.partners.empty} />
 
       <section aria-labelledby="lianxi-title" className={`section ${s.contact}`}>

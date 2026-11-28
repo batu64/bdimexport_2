@@ -1,0 +1,29 @@
+{
+  "label": "Norsk",
+  "channels": [
+    { "id": "email", "text": "E-post" },
+    { "id": "whatsapp", "text": "WhatsApp" }
+  ],
+  "ctaNote": "Gratis tilbud innen 24 timer · Priser i NOK/EUR",
+  "tagline": "B2B-innkjøp, platebearbeiding og fabrikkinspeksjon fra Tyrkia og Kina",
+  "home": "Hjem",
+  "navLabel": "Meny",
+  "switcherLabel": "Språk",
+  "contact": {
+    "title": "Kontakt oss",
+    "body": "Vår hovedkanal for norske innkjøpere er e-post med WhatsApp som rask tilleggskanal. Send produktspesifikasjon, CAD-tegning eller fabrikkadresse i Tyrkia eller Kina — vi svarer innen 24 timer i EUR eller NOK (+47-format)."
+  },
+  "sourcing": { "label": "Innkjøp (TR & CN)" },
+  "inspection": { "label": "Containerkontroll" },
+  "skip": "Hopp til innhold",
+  "crumbs": "Brødsmuler",
+  "menuOpen": "Åpne meny",
+  "menuClose": "Lukk meny",
+  "insights": "Artikler",
+  "toc": "På denne siden",
+  "read": "Les",
+  "languages": "Språk",
+  "rights": "Alle rettigheter forbeholdt.",
+  "insightsLead": "Praktiske guider for innkjøp og kontraktsproduksjon i Tyrkia og Kina.",
+  "insightsEmpty": "Ingen publiserte artikler ennå. Nye veiledninger legges ut etter teknisk gjennomgang."
+}

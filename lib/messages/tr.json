@@ -38,7 +38,7 @@
     "home": "Bdimexport ana sayfa",
     "links": [
       { "label": "İthalat", "href": "/ithalat" },
-      { "label": "Vergi Hesaplama", "href": "/ithalat/cin-gumruk-vergisi-hesaplama" },
+      { "label": "Araçlar", "href": "/araclar" },
       { "label": "İhracat", "href": "/ihracat" },
       { "label": "Pazarlar", "href": "/ihracat/pazarlar" },
       { "label": "Ticari İstihbarat", "href": "/ticari-istihbarat" }

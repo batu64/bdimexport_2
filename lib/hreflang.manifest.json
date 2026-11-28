@@ -3,6 +3,15 @@
   "en": [
     "",
     "rfq",
+    "tools",
+    "tools/container-cbm-and-aql-calculator",
+    "tools/supplier-registry-uscc-iban-verifier",
+    "tools/chemical-reach-svhc-cas-checker",
+    "tools/eu-cbam-carbon-tax-calculator",
+    "tools/eu-pesticide-mrl-rasff-fda-radar",
+    "tools/turkey-tareks-ce-compliance-wizard",
+    "tools/fta-origin-and-tariff-arbitrage-radar",
+    "tools/hs-code-customs-gazette-alert-radar",
     "wooden-utility-poles",
     "products",
     "services",
@@ -116,6 +125,21 @@
       "services/inspection"
     ],
     "it": [
+      "",
+      "services/sourcing",
+      "services/inspection"
+    ],
+    "sv": [
+      "",
+      "services/sourcing",
+      "services/inspection"
+    ],
+    "no": [
+      "",
+      "services/sourcing",
+      "services/inspection"
+    ],
+    "hu": [
       "",
       "services/sourcing",
       "services/inspection"

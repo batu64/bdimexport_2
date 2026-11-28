@@ -9,6 +9,7 @@ import { TR_EXPORT_CORRIDORS, TR_PROPOSALS } from "@/app/(tr)/_lib/tr-seo-data";
 import { EN_POLE_SPOKES } from "@/lib/seo/poles-spokes-en";
 import { AR_POLE_SPOKES } from "@/lib/seo/poles-spokes-ar";
 import { FR_POLE_SPOKES } from "@/lib/seo/poles-spokes-fr";
+import { RADAR_TOOLS } from "@/lib/radar/catalog";
 
 export const dynamic = "force-static";
 
@@ -19,6 +20,23 @@ export function GET(): Response {
     generatedAt: SEO_RELEASE_DATE,
     "@graph": [
       ...masterOrganizationNodes(),
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/#trade-intelligence-radar-tools`,
+        name: "Bdimexport Live Trade Intelligence Portal (8 Verified Databases via radar-api.bdimexport.com)",
+        numberOfItems: RADAR_TOOLS.length,
+        itemListElement: RADAR_TOOLS.map((t, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "WebApplication",
+            name: t.locales.en.h1,
+            url: `${SITE_URL}/en/tools/${t.locales.en.slug}`,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "All",
+          },
+        })),
+      },
       {
         "@type": "ItemList",
         "@id": `${SITE_URL}/#direct-factory-utility-poles`,

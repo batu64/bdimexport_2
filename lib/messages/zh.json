@@ -8,7 +8,7 @@
     "home": "Bdimexport 首页",
     "links": [
       { "label": "核心服务", "href": "/zh#fuwu" },
-      { "label": "动态演示", "href": "/zh#stage" },
+      { "label": "外贸工具箱", "href": "/zh/tools" },
       { "label": "合作流程", "href": "/zh#liucheng" },
       { "label": "行业指南", "href": "/zh/insights" },
       { "label": "微信联系", "href": "/zh#wechat" }

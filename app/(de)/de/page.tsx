@@ -110,6 +110,29 @@ export default function DeHomePage() {
         <Steps steps={h.process.steps} icons={STEP_ICON} media={<LoopVideo name="process-flow" lazy />} />
       </Section>
 
+      <Section id="tools" tone="alt">
+        <Reveal>
+          <SectionHeader
+            id="tools"
+            eyebrow="Live-Außenhandelsdatenbanken"
+            title="Kostenlose Zoll-, CBAM- und Qualitätskontroll-Rechner"
+            lead="Prüfen Sie vor Ihrer Bestellung EU-CBAM-Kosten, A.TR-Zollvorteile, ISO-2859-1-Stichproben und chinesische USCC-/IBAN-Daten."
+            action={<Button href="/de/tools" variant="ghost">Alle 8 Tools öffnen</Button>}
+          />
+        </Reveal>
+        <ul role="list" className={grid.grid}>
+          {[
+            { title: "EU-CBAM CO2-Rechner (2026–2034)", href: "/de/tools/eu-cbam-co2-grenzausgleich-rechner", desc: "50-Tonnen-De-minimis-Prüfung & Türkei-EAF vs. China-Standardwerte.", Icon: Factory },
+            { title: "A.TR-Zollvorteil & Tarif-Radar", href: "/de/tools/freihandelsabkommen-atr-zoll-radar", desc: "Live EU-TARIC-Zölle: 0 % Zollunion Türkei vs. China-Drittlandszoll.", Icon: Receipt },
+            { title: "Container-CBM & ISO-2859-1-AQL", href: "/de/tools/container-cbm-und-aql-rechner", desc: "Europaletten-Auslastung & offizielle AQL-Annahme-/Rückweisungszahlen.", Icon: ClipboardCheck },
+          ].map((tl, i) => (
+            <Reveal as="li" key={tl.href} index={i}>
+              <Card title={tl.title} href={tl.href} description={tl.desc} icon={<tl.Icon />} more="Tool starten" />
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
       <PartnerBand id="partner" badge={h.partners.badge} title={h.partners.title} empty={h.partners.empty} />
       <CtaBand
         title={h.cta.title}

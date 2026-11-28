@@ -10,6 +10,7 @@ import { TR_EXPORT_CORRIDORS, TR_PROPOSALS } from "@/app/(tr)/_lib/tr-seo-data";
 import { EN_POLE_SPOKES } from "@/lib/seo/poles-spokes-en";
 import { AR_POLE_SPOKES } from "@/lib/seo/poles-spokes-ar";
 import { FR_POLE_SPOKES } from "@/lib/seo/poles-spokes-fr";
+import { RADAR_TOOLS } from "@/lib/radar/catalog";
 
 export const dynamic = "force-static";
 
@@ -20,7 +21,18 @@ export function GET(): Response {
     "# Bdimexport — Complete Machine-Readable Trade, Sourcing, Inspection & Corridor Reference (llms-full.txt)",
     `Last Updated: ${SEO_RELEASE_DATE}`,
     `Canonical Domain: ${BASE}`,
+    "Live Trade Intelligence API: https://radar-api.bdimexport.com",
     "",
+    "## 0. Live Trade Intelligence Portal (8 Deterministically Verified Government & ISO Databases — 995 Records)",
+    `- Hubs: ${BASE}/en/tools (EN) | ${BASE}/araclar (TR) | ${BASE}/de/tools (DE) | ${BASE}/zh/tools (ZH)`,
+    ...RADAR_TOOLS.flatMap((t) => [
+      `### [Module 0${t.order}] ${t.locales.en.h1}`,
+      `- URLs: EN ${BASE}/en/tools/${t.locales.en.slug} | TR ${BASE}/araclar/${t.locales.tr.slug} | DE ${BASE}/de/tools/${t.locales.de.slug} | ZH ${BASE}/zh/tools/${t.locales.zh.slug}`,
+      `- Authority & Records: ${t.locales.en.authorityLabel} (${t.recordCount} verified records)`,
+      `- Direct Answer: ${t.locales.en.geoCapsule}`,
+      ...t.locales.en.faq.map((f) => `  * Q: ${f.q}\n    A: ${f.a}`),
+      "",
+    ]),
     "## 1. Verified Corporate Entities & Governance",
     `- US Legal Entity: ${CORPORATE_ENTITIES[1].name} — ${CORPORATE_ENTITIES[1].address} (Dun & Bradstreet D-U-N-S® #: ${US_DUNS_NUMBER} · SAP Business Network / SAP Ariba ID: ${SAP_ARIBA_ID})`,
     `- SAP Business Network (SAP Ariba) Public Profile: ${SAP_ARIBA_PROFILE_URL}`,

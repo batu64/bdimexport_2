@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { TR_EXPORT_CORRIDORS } from "@/app/(tr)/_lib/tr-seo-data";
+import { RADAR_TOOLS } from "@/lib/radar/catalog";
 import { fileLastMod } from "@/lib/seo/lastmod";
 import { listInsights } from "@/lib/ui/insights";
 
@@ -25,6 +26,8 @@ export function GET(): Response {
     "ihracat",
     "ihracat/pazarlar",
     "ticari-istihbarat",
+    "araclar",
+    ...RADAR_TOOLS.map((t) => `araclar/${t.locales.tr.slug}`),
     "rfq",
     "kvkk-riza",
     "ihracat/ucretsiz-destek-basvuru",

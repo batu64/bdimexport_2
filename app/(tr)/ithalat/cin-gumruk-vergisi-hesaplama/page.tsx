@@ -139,7 +139,7 @@ export default function CinGumrukVergisiHesaplamaPage() {
           </table>
         </div>
         <p style={{ marginBlockStart: "var(--s-4)" }}>
-          <em>Not: Bu hesaplama aracı ticari ön fizibilite amaçlıdır; resmi beyanname tahakkuku Gümrük Müşaviriniz tarafından tescil günündeki TCMB döviz satış kuru ve güncel İthalat Rejimi Kararı eki listelere göre yapılır. Danışmanlık paketlerimiz için <Link href="/ithalat/danismanlik-ucretleri">Çin İthalat Danışmanlık Ücretleri</Link> sayfamızı inceleyebilirsiniz.</em>
+          <em>Not: Bu hesaplama aracı ticari ön fizibilite amaçlıdır; resmi beyanname tahakkuku Gümrük Müşaviriniz tarafından tescil günündeki TCMB döviz satış kuru ve güncel İthalat Rejimi Kararı eki listelere göre yapılır. Sipariş öncesi <Link href="/araclar">Dış Ticaret Radarı (8 Canlı Araç)</Link> üzerinden <Link href="/araclar/tareks-ugd-ce-belge-sihirbazi">TAREKS &amp; CE Belge Sihirbazı</Link>, <Link href="/araclar/tedarikci-sicil-uscc-vkn-iban-dogrulama">Çin USCC &amp; IBAN Doğrulama</Link> ve <Link href="/araclar/gtip-resmi-gazete-mevzuat-alarmi">GTİP Resmi Gazete Alarmı</Link> kontrollerinizi yapabilir; danışmanlık paketlerimiz için <Link href="/ithalat/danismanlik-ucretleri">Çin İthalat Danışmanlık Ücretleri</Link> sayfamızı inceleyebilirsiniz.</em>
         </p>
       </Section>
 

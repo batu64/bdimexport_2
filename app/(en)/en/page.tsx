@@ -157,6 +157,29 @@ export default function EnHomePage() {
         <Steps steps={h.process.steps} icons={STEP_ICON} media={<LoopVideo name="process-flow" lazy />} />
       </Section>
 
+      <Section id="trade-tools" tone="alt">
+        <Reveal>
+          <SectionHeader
+            id="trade-tools"
+            eyebrow="Live Verified Trade Databases"
+            title="8 Free B2B Calculators, Checksum Verifiers & Tariff Radars"
+            lead="Validate supplier USCC/IBAN credentials, ISO 2859-1 AQL sampling, REACH CAS numbers, EU CBAM carbon costs, and China-vs-Türkiye customs duties before wiring a deposit."
+            action={<Button href="/en/tools" variant="ghost">Explore All 8 Tools</Button>}
+          />
+        </Reveal>
+        <ul role="list" className={grid.grid}>
+          {[
+            { title: "China USCC & IBAN Verifier", href: "/en/tools/supplier-registry-uscc-iban-verifier", desc: "Decode 18-digit China USCC (Mod-31 + 88 cities) and catch proforma IBAN country mismatches.", Icon: FileSearch },
+            { title: "Container CBM & ISO 2859-1 AQL", href: "/en/tools/container-cbm-and-aql-calculator", desc: "Calculate practical CBM, pallet counts, and arrow-resolved AQL sample & Ac/Re limits.", Icon: ClipboardCheck },
+            { title: "China vs. Türkiye Tariff Radar", href: "/en/tools/fta-origin-and-tariff-arbitrage-radar", desc: "Live EU TARIC, UK Global Tariff & US Section 301 duty arbitrage across 18 HS commodities.", Icon: Ship },
+          ].map((tl, i) => (
+            <Reveal as="li" key={tl.href} index={i}>
+              <Card title={tl.title} href={tl.href} description={tl.desc} icon={<tl.Icon />} more="Launch Tool" />
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
       <PartnerBand id="partners" badge={h.partners.badge} title={h.partners.title} empty={h.partners.empty} />
 
       <CtaBand

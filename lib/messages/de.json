@@ -6,6 +6,7 @@
     "home": "Bdimexport Startseite",
     "links": [
       { "label": "Leistungen", "href": "/de#leistungen" },
+      { "label": "Tools & Rechner", "href": "/de/tools" },
       { "label": "Ratgeber & Zoll", "href": "/de/ratgeber" },
       { "label": "Vertrauen", "href": "/de/vertrauen" }
     ],

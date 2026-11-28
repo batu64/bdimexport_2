@@ -1,0 +1,393 @@
+/* Endüstriyel Metal İşleme & Kesici Takımlar Dönüşüm Hunisi Stilleri.
+ * Sıfır hex/rgb literal, sıfır fiziksel yön özelliği — %100 mantıksal CSS ve tasarım token'ları. */
+
+.langBar {
+  background: var(--c-surface);
+  border-block-end: var(--bw-1) solid var(--c-border);
+  padding-block: var(--s-3);
+}
+
+.langBarInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--fs-sm);
+}
+
+.factoryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: var(--fw-heading);
+  color: var(--c-heading);
+}
+
+.badgeIcon {
+  inline-size: var(--s-4);
+  block-size: var(--s-4);
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+.langLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.langSwitchLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding-block: var(--s-1);
+  padding-inline: var(--s-3);
+  border-radius: var(--radius-pill);
+  border: var(--bw-1) solid var(--c-border-strong);
+  background: var(--c-bg);
+  color: var(--c-heading);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heading);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.langSwitchLink:hover {
+  border-color: var(--c-accent);
+  background: var(--c-surface);
+}
+
+.capsuleCard {
+  padding-block: var(--s-6);
+  padding-inline: var(--s-6);
+  border-radius: var(--radius-lg);
+  border: var(--bw-1) solid var(--c-border);
+  border-inline-start: var(--bw-2) solid var(--c-accent);
+  background: var(--c-surface);
+  box-shadow: var(--e-1);
+}
+
+.capsuleEyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin-block-end: var(--s-2);
+}
+
+.capsuleText {
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: var(--bw-1) solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--e-1);
+  margin-block-start: var(--s-6);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: var(--fs-sm);
+}
+
+.table th,
+.table td {
+  padding-block: var(--s-3);
+  padding-inline: var(--s-4);
+  border-block-end: var(--bw-1) solid var(--c-border);
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--c-surface-alt);
+  color: var(--c-heading);
+  font-weight: var(--fw-heading);
+  white-space: nowrap;
+}
+
+.table tr:last-child td {
+  border-block-end: none;
+}
+
+.highlightCell {
+  font-weight: var(--fw-heading);
+  color: var(--c-accent);
+}
+
+.calcCard,
+.rfqCard {
+  padding-block: var(--s-6);
+  padding-inline: var(--s-6);
+  border-radius: var(--radius-lg);
+  border: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: var(--e-2);
+}
+
+.tabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-end: var(--s-6);
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  padding-inline: var(--s-4);
+  border-radius: var(--radius-pill);
+  border: var(--bw-1) solid var(--c-border-strong);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-label);
+  cursor: pointer;
+}
+
+.tabBtnActive {
+  background: var(--c-brand);
+  color: var(--c-on-brand);
+  border-color: var(--c-brand);
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heading);
+  color: var(--c-heading);
+}
+
+.input,
+.select,
+.textarea {
+  inline-size: 100%;
+  padding-block: var(--s-2);
+  padding-inline: var(--s-3);
+  border-radius: var(--radius);
+  border: var(--bw-1) solid var(--c-border-strong);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+}
+
+.resultBand {
+  margin-block-start: var(--s-6);
+  padding-block: var(--s-4);
+  padding-inline: var(--s-4);
+  border-radius: var(--radius);
+  background: var(--c-surface-alt);
+  border: var(--bw-1) solid var(--c-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.resultMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.metricVal {
+  font-size: var(--fs-x2);
+  font-weight: var(--fw-stat);
+  color: var(--c-heading);
+}
+
+.metricLbl {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.pillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-end: var(--s-4);
+}
+
+.pillCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  padding-inline: var(--s-3);
+  border-radius: var(--radius);
+  border: var(--bw-1) solid var(--c-border-strong);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.pillCheckActive {
+  border-color: var(--c-accent);
+  background: var(--c-surface-alt);
+  color: var(--c-heading);
+  font-weight: var(--fw-heading);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-block-start: var(--s-4);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-3);
+  padding-inline: var(--s-6);
+  border-radius: var(--radius);
+  border: none;
+  background: var(--c-highlight);
+  color: var(--c-on-highlight);
+  font-weight: var(--fw-heading);
+  cursor: pointer;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-3);
+  padding-inline: var(--s-4);
+  border-radius: var(--radius);
+  border: var(--bw-1) solid var(--c-border-strong);
+  background: var(--c-bg);
+  color: var(--c-heading);
+  font-weight: var(--fw-heading);
+  cursor: pointer;
+}
+
+.hubGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--s-4);
+  margin-block-start: var(--s-6);
+}
+
+.hubCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+  padding-inline: var(--s-4);
+  border-radius: var(--radius-lg);
+  border: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface);
+  text-decoration: none;
+  color: var(--c-ink);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.hubCard:hover {
+  border-color: var(--c-accent);
+}
+
+.hubCardTitle {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-heading);
+  color: var(--c-heading);
+}
+
+.hubCardDesc {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.faqList {
+  display: grid;
+  gap: var(--s-4);
+  margin-block-start: var(--s-6);
+}
+
+.faqItem {
+  padding-block: var(--s-4);
+  padding-inline: var(--s-6);
+  border-radius: var(--radius-lg);
+  border: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface);
+}
+
+.faqQ {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-heading);
+  color: var(--c-heading);
+  margin-block-end: var(--s-2);
+}
+
+.faqA {
+  font-size: var(--fs-sm);
+  color: var(--c-ink);
+  line-height: var(--lh-body);
+}
+
+.microBox {
+  margin-block-start: var(--s-6);
+  padding-block: var(--s-4);
+  padding-inline: var(--s-4);
+  border-radius: var(--radius);
+  border: var(--bw-1) dashed var(--c-border-strong);
+  background: var(--c-surface-alt);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.checkRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--c-heading);
+  cursor: pointer;
+}
+
+.refBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-1);
+  padding-inline: var(--s-3);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface-alt);
+  border: var(--bw-1) solid var(--c-accent);
+  color: var(--c-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heading);
+}

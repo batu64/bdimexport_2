@@ -137,6 +137,15 @@ export function DeServicePage({ slug }: { slug: string }) {
         {listRatgeber().length > 0 && (
           <div className="prose" style={{ marginBlockStart: "var(--s-6)" }}>
             <p>
+              <strong>Interaktive Außenhandels-Tools &amp; Rechner:</strong>{" "}
+              <Link href="/de/tools">Alle 8 Live-Tools</Link> ·{" "}
+              <Link href="/de/tools/container-cbm-und-aql-rechner">Container-CBM &amp; AQL-Rechner</Link> ·{" "}
+              <Link href="/de/tools/lieferanten-handelsregister-uscc-iban-pruefung">China-USCC &amp; IBAN-Prüfung</Link> ·{" "}
+              <Link href="/de/tools/eu-cbam-co2-grenzausgleich-rechner">EU-CBAM CO2-Rechner</Link> ·{" "}
+              <Link href="/de/tools/freihandelsabkommen-atr-zoll-radar">A.TR-Zollvorteil-Radar</Link> ·{" "}
+              <Link href="/de/tools/reach-svhc-rohs-cas-chemikalienpruefung">REACH &amp; CAS-Prüfung</Link>
+            </p>
+            <p>
               <strong>Passende Zoll- &amp; Import-Ratgeber:</strong>{" "}
               {listRatgeber().map((rs, idx) => {
                 const rd = readRatgeber(rs);

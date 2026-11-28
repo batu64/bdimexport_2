@@ -1,0 +1,29 @@
+{
+  "label": "Magyar",
+  "channels": [
+    { "id": "email", "text": "E-mail" },
+    { "id": "whatsapp", "text": "WhatsApp" }
+  ],
+  "ctaNote": "Ingyenes árajánlat 24 órán belül · Árak EUR/HUF-ban",
+  "tagline": "B2B beszerzés, fémmegmunkálás és gyárellenőrzés Törökországból és Kínából",
+  "home": "Főoldal",
+  "navLabel": "Menü",
+  "switcherLabel": "Nyelv",
+  "contact": {
+    "title": "Kapcsolatfelvétel",
+    "body": "Magyar ipari partnereink számára az elsődleges csatorna az e-mail, másodlagos gyors csatorna a WhatsApp. Küldje el a műszaki rajzot, HS-kódot vagy a gyár címét Törökországban vagy Kínában — 24 órán belül válaszolunk EUR-ban (+36 formátum)."
+  },
+  "sourcing": { "label": "Beszerzés (TR & CN)" },
+  "inspection": { "label": "Konténer-ellenőrzés" },
+  "skip": "Ugrás a tartalomhoz",
+  "crumbs": "Morzsaútvonal",
+  "menuOpen": "Menü megnyitása",
+  "menuClose": "Menü bezárása",
+  "insights": "Cikkek",
+  "toc": "Ezen az oldalon",
+  "read": "Olvasás",
+  "languages": "Nyelvek",
+  "rights": "Minden jog fenntartva.",
+  "insightsLead": "Gyakorlati útmutatók török és kínai beszerzéshez és bérgyártáshoz.",
+  "insightsEmpty": "Még nincsenek közzétett cikkek. Az új szakmai anyagok ellenőrzés után jelennek meg."
+}

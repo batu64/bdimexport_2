@@ -51,6 +51,9 @@ export function footerProps(): FooterProps {
         title: f.import,
         links: [
           ...services("ithalat").map(link),
+          { label: "Dış Ticaret Radarı (8 Canlı Araç)", href: "/araclar" },
+          { label: "TAREKS & CE Belge Sihirbazı", href: "/araclar/tareks-ugd-ce-belge-sihirbazi" },
+          { label: "Çin USCC & IBAN Doğrulama", href: "/araclar/tedarikci-sicil-uscc-vkn-iban-dogrulama" },
           { label: "Çin Gümrük Vergisi Hesaplama", href: "/ithalat/cin-gumruk-vergisi-hesaplama" },
           { label: dict.content.guides, href: "/ithalat/rehberler" },
           { label: "İthalat & İhracat Makaleleri", href: "/makaleler" },
@@ -60,6 +63,12 @@ export function footerProps(): FooterProps {
         title: f.export,
         links: [
           ...services("ihracat").map(link),
+          { label: "Fason Metal İşleme Merkezi", href: "/metal-isleme" },
+          { label: "Daire Testere Gövde İmalatı", href: "/metal-isleme/daire-testere-govde-imalati" },
+          { label: "Endüstriyel Kesici Takımlar", href: "/kesici-takimlar" },
+          { label: "AB CBAM Karbon Hesaplayıcı", href: "/araclar/ab-cbam-karbon-vergisi-hesaplama" },
+          { label: "AB Pestisit MRL & RASFF Radarı", href: "/araclar/gida-pestisit-mrl-rasff-fda-radari" },
+          { label: "STA Menşe & Tarife Radarı", href: "/araclar/sta-mense-ve-gumruk-tarife-radari" },
           { label: "Hedef İhracat Pazarları", href: "/ihracat/pazarlar" },
           { label: dict.content.intelligence, href: INTELLIGENCE_PATH },
         ],

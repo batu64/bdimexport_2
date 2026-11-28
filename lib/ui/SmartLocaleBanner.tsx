@@ -26,7 +26,12 @@ export type SiteLocaleCode =
   | "sq"
   | "pl"
   | "ro"
-  | "it";
+  | "it"
+  | "sv"
+  | "no"
+  | "hu"
+  | "da"
+  | "cs";
 
 type BannerSuggestion = {
   targetCode: string;

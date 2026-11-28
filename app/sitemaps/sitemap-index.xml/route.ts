@@ -11,6 +11,7 @@ const SITEMAPS = [
   "sitemaps/sitemap-markets.xml",
   "sitemaps/sitemap-de.xml",
   "sitemaps/sitemap-zh.xml",
+  "sitemaps/sitemap-metal.xml",
 ] as const;
 
 export function GET(): Response {

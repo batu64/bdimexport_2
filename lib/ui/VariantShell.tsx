@@ -10,15 +10,24 @@ import SmartLocaleBanner from "./SmartLocaleBanner";
 import PageTransition from "./motion/PageTransition";
 import { CORPORATE_ENTITIES } from "./entities";
 import { VARIANTS, switcherItems } from "./variants";
+import { getMetalUi } from "@/lib/seo/metal/registry";
+import type { MetalLocale } from "@/lib/seo/metal/types";
 import type { EnVariant } from "../i18n";
 
 export default function VariantShell({ variant, children }: { variant: EnVariant; children: ReactNode }) {
   const v = VARIANTS[variant];
   const base = `/en/${variant}`;
+  const metalUi = getMetalUi(variant as MetalLocale);
   const links = [
     { label: v.home, href: base },
     ...(variant === "ar" ? [{ label: "أعمدة الكهرباء الخشبية", href: `${base}/wooden-utility-poles` }] : []),
     ...(variant === "fr" ? [{ label: "Poteaux Électriques Bois", href: `${base}/wooden-utility-poles` }] : []),
+    ...(metalUi
+      ? [
+          { label: metalUi.metalHubTitle, href: metalUi.metalHubPath },
+          { label: metalUi.toolsHubTitle, href: metalUi.toolsHubPath },
+        ]
+      : []),
     { label: v.sourcing.label, href: `${base}/services/sourcing` },
     { label: v.inspection.label, href: `${base}/services/inspection` },
     { label: v.insights, href: `${base}/insights` },

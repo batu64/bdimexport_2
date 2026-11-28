@@ -202,6 +202,33 @@ export default function TrHomePage() {
         </ul>
       </Section>
 
+      {/* ── Canlı Dış Ticaret Radarı (8 Doğrulanmış Veritabanı Aracı) */}
+      <Section id="ticaret-radari" tone="alt">
+        <Reveal>
+          <SectionHeader
+            id="ticaret-radari"
+            eyebrow="Canlı Mevzuat & Mühendislik Veri Havuzu"
+            title="Ücretsiz Dış Ticaret Radarı ve Hesaplama Araçları"
+            lead="Sipariş vermeden önce resmi hükümet veritabanlarıyla (AB TARIC, DG SANTE, ECHA, ISO ve T.C. ÜGD Tebliğleri) doğrulanmış 8 canlı aracımızı kullanın."
+            action={<Button href="/araclar" variant="ghost">Tüm 8 Aracı Aç</Button>}
+          />
+        </Reveal>
+        <ul role="list" className={s.cards}>
+          {[
+            { title: "TAREKS, CE & Çince Belge Sihirbazı", href: "/araclar/tareks-ugd-ce-belge-sihirbazi", desc: "GTİP'e göre ÜGD tebliği, TSE/BTK denetimi ve Çin fabrikası için tek tıkla Çince kontrol listesi.", Icon: FileSearch },
+            { title: "Çin USCC Sicil & IBAN Doğrulama", href: "/araclar/tedarikci-sicil-uscc-vkn-iban-dogrulama", desc: "18 haneli Çin USCC Mod-31, VKN Mod-10 ve Proforma fatura IBAN ülke uyumsuzluk testi.", Icon: BadgeCheck },
+            { title: "Konteyner CBM & ISO 2859-1 AQL", href: "/araclar/konteyner-cbm-ve-aql-hesaplama", desc: "20GP/40HQ/Mega TIR pratik doluluk hesabı ve resmi AQL numune Kabul/Red (Ac/Re) tablosu.", Icon: ClipboardCheck },
+            { title: "AB CBAM Karbon Maliyeti (2026–2034)", href: "/araclar/ab-cbam-karbon-vergisi-hesaplama", desc: "48 CN kodunda 50 ton muafiyeti ve Türkiye EAF vs Çin/varsayılan karbon vergisi simülasyonu.", Icon: Factory },
+            { title: "AB Pestisit MRL & RASFF Radarı", href: "/araclar/gida-pestisit-mrl-rasff-fda-radari", desc: "16 Türk ihraç ürününde 320 canlı DG SANTE pestisit MRL limiti ve LOQ sıfır tolerans testi.", Icon: PackageSearch },
+            { title: "STA Menşe & Tarife Arbitraj Radarı", href: "/araclar/sta-mense-ve-gumruk-tarife-radari", desc: "Canlı AB TARIC, UK ve ABD USITC verileriyle Çin vs Türkiye gümrük vergisi avantajı.", Icon: Landmark },
+          ].map((tool, i) => (
+            <Reveal as="li" key={tool.href} index={i % 3}>
+              <Card title={tool.title} href={tool.href} description={tool.desc} icon={<tool.Icon />} more="Aracı Aç" />
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
       {/* ── Onaylı Türk İş Ortakları */}
       <PartnerBand id="ortaklar" badge={h.partners.badge} title={h.partners.title} empty={h.partners.empty} />
 

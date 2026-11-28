@@ -206,6 +206,18 @@ export function ServicePage({ slug }: { slug: string }) {
             })}
           </p>
           <p>
+            <strong>Live B2B Trade Intelligence Tools:</strong>{" "}
+            <Link href="/en/tools">All 8 Live Calculators &amp; Verifiers</Link> ·{" "}
+            <Link href="/en/tools/container-cbm-and-aql-calculator">Container CBM &amp; ISO 2859-1 AQL Calculator</Link> ·{" "}
+            <Link href="/en/tools/supplier-registry-uscc-iban-verifier">China USCC &amp; IBAN Anti-Fraud Verifier</Link> ·{" "}
+            <Link href="/en/tools/fta-origin-and-tariff-arbitrage-radar">China vs. Türkiye Tariff Arbitrage Radar</Link> ·{" "}
+            <Link href="/en/tools/eu-cbam-carbon-tax-calculator">EU CBAM Carbon Calculator</Link> ·{" "}
+            <Link href="/en/tools/chemical-reach-svhc-cas-checker">REACH SVHC &amp; RoHS CAS Checker</Link> ·{" "}
+            <Link href="/en/tools/eu-pesticide-mrl-rasff-fda-radar">EU Pesticide MRL &amp; FDA Radar</Link> ·{" "}
+            <Link href="/en/tools/turkey-tareks-ce-compliance-wizard">Turkey TAREKS &amp; CE Wizard</Link> ·{" "}
+            <Link href="/en/tools/hs-code-customs-gazette-alert-radar">HS Code Gazette Alert Radar</Link>
+          </p>
+          <p>
             <strong>Key Product Hubs &amp; Country Corridors:</strong>{" "}
             <Link href="/en/products/apparel">Clothing &amp; Low-MOQ Apparel</Link> ·{" "}
             <Link href="/en/products/hospitality-furniture">Hotel Furniture</Link> ·{" "}

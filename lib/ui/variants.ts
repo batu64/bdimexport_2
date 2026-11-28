@@ -11,6 +11,9 @@ import sq from "../messages/variants/sq.json";
 import pl from "../messages/variants/pl.json";
 import ro from "../messages/variants/ro.json";
 import it from "../messages/variants/it.json";
+import sv from "../messages/variants/sv.json";
+import no from "../messages/variants/no.json";
+import hu from "../messages/variants/hu.json";
 
 export type Channel = "telegram" | "whatsapp" | "email";
 
@@ -39,6 +42,9 @@ export const VARIANTS: Record<EnVariant, VariantConfig> = {
   pl: build("pl", "ltr", pl),
   ro: build("ro", "ltr", ro),
   it: build("it", "ltr", it),
+  sv: build("sv", "ltr", sv),
+  no: build("no", "ltr", no),
+  hu: build("hu", "ltr", hu),
 };
 
 export type VariantPage = "home" | "sourcing" | "inspection";
