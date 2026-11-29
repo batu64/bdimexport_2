@@ -59,6 +59,34 @@
 .icon { inline-size: var(--s-4); block-size: var(--s-4); }
 .partnersBadge .icon { color: var(--c-success); }
 
+.productVisual {
+  margin-block-start: 0;
+  margin-block-end: var(--s-6);
+  margin-inline: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: var(--e-1);
+}
+
+.productVisualImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.productVisualCap {
+  padding-block: var(--s-3);
+  padding-inline: var(--s-4);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+  border-block-start: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface-alt);
+}
+
 .partners {
   display: grid;
   gap: var(--s-3);

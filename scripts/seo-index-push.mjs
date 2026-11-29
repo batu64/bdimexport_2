@@ -23,6 +23,7 @@ const SITEMAP_FEEDS = [
   `${SITE_URL}/sitemaps/sitemap-markets.xml`,
   `${SITE_URL}/sitemaps/sitemap-de.xml`,
   `${SITE_URL}/sitemaps/sitemap-zh.xml`,
+  `${SITE_URL}/sitemaps/sitemap-metal.xml`,
 ];
 
 function loadDotEnvLocal() {

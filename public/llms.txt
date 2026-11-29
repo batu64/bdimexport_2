@@ -99,6 +99,24 @@
 - [Türkiye Ana Vitrin](/) · [Akıllı RFQ](/rfq) · [Ticari İstihbarat](/ticari-istihbarat)
 - [Hedef İhracat Pazarları Merkezi](/ihracat/pazarlar): Almanya, ABD, İngiltere, BAE/Dubai, Suudi Arabistan, Fransa/Benelux, Polonya/Romanya, İtalya/Balkanlar
 
+## Industrial Metal Fabrication & Precision Cutting Tools Portals (15 Languages · 165 Pages)
+- **Dedicated Image Sitemap:** `https://bdimexport.com/sitemaps/sitemap-metal.xml` (165 localized pages with Google Image Sitemap + `VideoObject` & `ImageObject` JSON-LD)
+- **Visual & Remotion Media Library:**
+  - Fiber & Tube Laser Motion: `/media/video/metal-laser-precision.mp4` (`metal-laser-precision-poster.webp`)
+  - TCT Saw & PCD Kinematics Motion: `/media/video/saw-blade-kinematics.mp4` (`saw-blade-kinematics-poster.webp`)
+  - 14 Verified 3:2 Product & Fabrication Visuals: `/media/metal/bdimexport-*.webp`
+- **Track A (Sheet Metal Fiber Laser, 3D Tube Laser, CNC Press Brake, Welding, Special Machinery, 75Cr1 OEM Saw Bodies):**
+  - [Türkçe Metal İşleme](/metal-isleme) · [English Metal Fabrication](/en/metal-fabrication) · [Deutsch Blechbearbeitung](/de/blechbearbeitung) · [Français Tôlerie](/en/fr/tolerie-industrielle) · [العربية تشغيل المعادن](/en/ar/metal-fabrication)
+  - [Suomi](/en/fi/metallin-alihankinta) · [Svenska](/en/sv/platbearbetning) · [Norsk](/en/no/platebearbeiding) · [Magyar](/en/hu/femfeldolgozas) · [Nederlands](/en/nl/plaatwerk) · [Polski](/en/pl/obrobka-metali) · [Italiano](/en/it/lavorazione-lamiera) · [Română](/en/ro/prelucrare-metal) · [Dansk](/en/da/pladebearbejdning) · [Čeština](/en/cs/kovovyroba)
+- **Track B (PCD/DIA Diamond Cutters, Ø 80–600 mm TCT Circular Saw Blades, Solid Carbide Bits & HSK63F/ISO30 Tool Holders):**
+  - [Türkçe Kesici Takımlar](/kesici-takimlar) · [English Cutting Tools](/en/cutting-tools) · [Deutsch Schneidwerkzeuge](/de/schneidwerkzeuge) · [Français Outils de Coupe](/en/fr/outils-de-coupe) · [العربية أدوات القطع](/en/ar/cutting-tools)
+  - [Suomi](/en/fi/leikkaavat-tyokalut) · [Svenska](/en/sv/skarande-verktyg) · [Norsk](/en/no/skjareverktoy) · [Magyar](/en/hu/forgacsolo-szerszamok) · [Nederlands](/en/nl/snijgereedschap) · [Polski](/en/pl/narzedzia-skrawajace) · [Italiano](/en/it/utensili-da-taglio) · [Română](/en/ro/scule-aschietoare) · [Dansk](/en/da/skaerevaerktoj) · [Čeština](/en/cs/rezne-nastroje)
+- **Curated Flagship Export Product Pages (`/en/products/*`):**
+  - [TCT Circular Saw Blades Manufacturer Turkey](/en/products/tct-circular-saw-blades) (Ø 80–600 mm beam saw, aluminum/PVC & multi-rip)
+  - [PCD Diamond Router Bits & CNC Cutters Turkey](/en/products/pcd-diamond-router-bits) (24+ DIA profile models, Model 17 membrane & 90° V-groove)
+  - [HSK63F / ISO30 CNC Tool Holders & ER Collets](/en/products/cnc-tool-holders-er-collets) (ER16–ER40 collets & D 2–20 mm solid carbide bits)
+  - [Sheet Metal & Tube Laser Fabrication Turkey](/en/products/sheet-metal-laser-fabrication) (ISO 2768-mK fiber/tube laser & press brake OEM export)
+
 ## Localized Native-Language Portals (19 Languages)
 - [Türkçe](/) · [English Global](/en) · [Deutsch DACH](/de) · [简体中文](/zh)
 - [Русский](/en/ru) · [Français](/en/fr) · [Nederlands](/en/nl) · [Español](/en/es) · [العربية](/en/ar) · [Suomi](/en/fi) · [Svenska](/en/sv) · [Norsk](/en/no) · [Magyar](/en/hu) · [Dansk](/en/da) · [Čeština](/en/cs) · [Shqip](/en/sq) · [Polski](/en/pl) · [Română](/en/ro) · [Italiano](/en/it)

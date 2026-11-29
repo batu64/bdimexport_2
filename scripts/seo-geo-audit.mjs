@@ -290,10 +290,12 @@ for (const pdf of [
 }
 console.log(`✔ Elektrik direği EN/AR/FR Topikal Kalesi doğrulandı: 3 Pillar + ${poleSpokePages.length} Spoke + 3 PDF Katalog + VideoObject şeması`);
 
-// 7. Metal İşleme & Kesici Takımlar Topikal Kalesi + Sıfır Marka Sızıntısı Denetimi
+// 7. Metal İşleme & Kesici Takımlar Topikal Kalesi + Görsel/Video SEO + Sıfır Marka Sızıntısı Denetimi
 const metalXml = readOut("sitemaps/sitemap-metal.xml");
 const metalLocs = [...metalXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.ok(metalLocs.length >= 165, `sitemap-metal.xml en az 165 URL içermeli (bulunan: ${metalLocs.length})`);
+const metalImageLocs = [...metalXml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]);
+assert.ok(metalImageLocs.length >= 165 * 3, `sitemap-metal.xml image:image etiketleri eksik (bulunan: ${metalImageLocs.length})`);
 const BRAND_LEAK_RE = /egetes|testa\s*teknik|wunders[aä]ge|wunder\s*s[aä]ge|fedecro|ismail\s*gen[cç]|555\s*590\s*40\s*52|532\s*473\s*47\s*86|232\s*254\s*06\s*06/i;
 for (const loc of metalLocs) {
   const rel = urlToOutPath(loc);
@@ -303,7 +305,50 @@ for (const loc of metalLocs) {
   assert.equal((mh.replace(/<script[\s\S]*?<\/script>/g, "").match(/<h1[ >]/g) ?? []).length, 1, `${rel}: tek H1 olmalı`);
   assert.ok(mh.includes("G-1PXMK93V3F") && mh.includes("zhsd81zz12"), `${rel}: GA4 veya Clarity eksik`);
   assert.ok(mh.includes('"@type":"FAQPage"'), `${rel}: FAQPage şeması eksik`);
+  assert.ok(mh.includes('"@type":"ImageObject"') && mh.includes('"@type":"VideoObject"'), `${rel}: ImageObject veya VideoObject şeması eksik`);
+  assert.ok(mh.includes("/media/metal/"), `${rel}: /media/metal/ görseli eksik`);
+  assert.ok(
+    mh.includes("/media/video/metal-laser-precision") || mh.includes("/media/video/saw-blade-kinematics"),
+    `${rel}: Remotion arka plan video posteri eksik`,
+  );
   assert.ok(!BRAND_LEAK_RE.test(mh), `${rel}: HARİCİ/KARDEŞ MARKA VEYA TELEFON SIZINTISI TESPİT EDİLDİ!`);
+}
+for (const prodRel of [
+  "en/products/tct-circular-saw-blades.html",
+  "en/products/pcd-diamond-router-bits.html",
+  "en/products/cnc-tool-holders-er-collets.html",
+  "en/products/sheet-metal-laser-fabrication.html",
+]) {
+  const ph = readOut(prodRel);
+  const title = ph.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
+  assert.ok(title.length > 0 && title.length <= 60, `${prodRel}: title uzunluğu <=60 olmalı (bulunan: ${title.length})`);
+  assert.ok(ph.includes('"@type":"Product"') && ph.includes('"@type":"ImageObject"'), `${prodRel}: Product veya ImageObject şeması eksik`);
+  assert.ok(ph.includes("/media/metal/"), `${prodRel}: ürün görseli eksik`);
+  assert.ok(!BRAND_LEAK_RE.test(ph), `${prodRel}: HARİCİ/KARDEŞ MARKA VEYA TELEFON SIZINTISI TESPİT EDİLDİ!`);
+}
+for (const assetRel of [
+  "media/video/metal-laser-precision.mp4",
+  "media/video/metal-laser-precision.webm",
+  "media/video/metal-laser-precision-poster.webp",
+  "media/video/saw-blade-kinematics.mp4",
+  "media/video/saw-blade-kinematics.webm",
+  "media/video/saw-blade-kinematics-poster.webp",
+  "media/metal/bdimexport-fiber-laser-sheet-metal-cutting-turkey.webp",
+  "media/metal/bdimexport-3d-tube-profile-laser-cutting.webp",
+  "media/metal/bdimexport-cnc-press-brake-sheet-bending.webp",
+  "media/metal/bdimexport-industrial-tig-mig-laser-welding.webp",
+  "media/metal/bdimexport-custom-machinery-welded-automation.webp",
+  "media/metal/bdimexport-oem-circular-saw-blade-steel-bodies.webp",
+  "media/metal/bdimexport-tct-panel-sizing-beam-saw-blade.webp",
+  "media/metal/bdimexport-tct-aluminum-pvc-circular-saw-blade.webp",
+  "media/metal/bdimexport-pcd-diamond-cnc-router-cutters.webp",
+  "media/metal/bdimexport-solid-carbide-helical-bits-hsk63f-holders.webp",
+  "media/metal/bdimexport-tct-saw-wood-cut-catalog.webp",
+  "media/metal/bdimexport-pcd-diamond-profile-cutter-catalog.webp",
+  "media/metal/bdimexport-pcd-surfacing-vgroove-cutter-catalog.webp",
+  "media/metal/bdimexport-solid-carbide-helical-router-bit-catalog.webp",
+]) {
+  assert.ok(fs.existsSync(path.join(OUT, assetRel)), `Eksik medya dosyası: out/${assetRel}`);
 }
 const metalHubRefAlt = extractAlternates(readOut("en/metal-fabrication.html"));
 for (const hubRel of [

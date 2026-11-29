@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 // /en/products/{slug} ürün SEO/GEO sayfası — FAZ_2 Step 2.3. İçerik: content/en/global/products/{slug}.md (blok sırası CONTENT_STYLE §2).
 // Schema: Product + FAQPage + Organization + BreadcrumbList (SEO_PLAYBOOK §4). hreflang YAZILMAZ (2.8).
 // PARTNER BLOĞU (Seçenek A, 👤 onaylı): md'deki {{partners}} işaretçisi burada doldurulur — D1 dışa aktarımından (_partners.json) yalnız
@@ -10,11 +11,14 @@ import PageHeader from "@/lib/ui/PageHeader";
 import ArticleLayout from "@/lib/ui/ArticleLayout";
 import Button from "@/lib/ui/Button";
 import dict from "@/lib/messages/en.json";
+import { defaultOpenGraph } from "@/lib/seo/schema";
+import { FLAGSHIP_PRODUCT_PAGE_MEDIA } from "@/lib/seo/metal/media";
 import { QuoteAside, QuoteCta } from "../../_lib/services";
 import { PartnerStrip } from "../_lib/views";
 import { quoteHref } from "../../_lib/chrome";
 import { enAlternates } from "../../_lib/hreflang";
 import { PRODUCTS_ROOT, composeCatalog, loadPartners, partnersForCategory } from "../_lib/catalog";
+import ps from "../_lib/products.module.css";
 
 const SITE = "https://bdimexport.com";
 const pg = dict.page;
@@ -57,10 +61,20 @@ export function productSlugs(): string[] {
 export function productMetadata(slug: string): Metadata {
   const d = readDoc(slug);
   if (!d) return {};
+  const media = FLAGSHIP_PRODUCT_PAGE_MEDIA[slug];
   return {
     title: { absolute: d.metaTitle ?? d.title },
     description: d.desc,
     alternates: enAlternates(`products/${slug}`),
+    ...(media
+      ? defaultOpenGraph({
+          title: d.metaTitle ?? d.title,
+          description: d.desc ?? "",
+          url: `${SITE}/en/products/${slug}`,
+          locale: "en_US",
+          image: `${SITE}${media.src}`,
+        })
+      : {}),
   };
 }
 
@@ -84,6 +98,7 @@ export function ProductPageView({ slug }: { slug: string }) {
     );
   }
   const url = `${SITE}/en/products/${slug}`;
+  const media = FLAGSHIP_PRODUCT_PAGE_MEDIA[slug];
   const partners = partnersForCategory(loadPartners(), cat);
   const [before, after] = d.html.includes(MARKER) ? d.html.split(MARKER) : [d.html, ""];
 
@@ -94,6 +109,15 @@ export function ProductPageView({ slug }: { slug: string }) {
       description: d.desc,
       category: cat.name,
       url,
+      ...(media
+        ? {
+            image: `${SITE}${media.src}`,
+            sku: media.sku,
+            brand: { "@type": "Brand", name: "bdimexport" },
+            manufacturer: ORG,
+            countryOfOrigin: "TR",
+          }
+        : {}),
       // Fiyat YOK: teklif usulü. (uydurma fiyat/stok bilgisi yazılmaz)
       offers: {
         "@type": "Offer",
@@ -103,6 +127,20 @@ export function ProductPageView({ slug }: { slug: string }) {
         priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD" },
       },
     },
+    ...(media
+      ? [
+          {
+            "@type": "ImageObject",
+            "@id": `${url}#primary-image`,
+            contentUrl: `${SITE}${media.src}`,
+            url: `${SITE}${media.src}`,
+            width: media.width,
+            height: media.height,
+            caption: media.alt,
+            representativeOfPage: true,
+          },
+        ]
+      : []),
     ORG,
   ];
   if (d.faq.length) {
@@ -133,6 +171,21 @@ export function ProductPageView({ slug }: { slug: string }) {
         actions={<Button href={quoteHref(prod.name)} variant="primary" size="lg" arrow>{dict.home.hero.ctaPrimary}</Button>}
       />
       <ArticleLayout toc={tocFromHtml(d.html)} tocLabel={pg.toc} aside={<QuoteAside context={prod.name} />}>
+        {media && (
+          <figure className={ps.productVisual}>
+            <img
+              src={media.src}
+              alt={media.alt}
+              width={media.width}
+              height={media.height}
+              className={ps.productVisualImg}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+            <figcaption className={ps.productVisualCap}>{media.caption}</figcaption>
+          </figure>
+        )}
         <div className="prose" dangerouslySetInnerHTML={{ __html: before }} />
         <div data-partner-state={partners.length === 0 ? "placeholder" : "listed"}>
           <PartnerStrip partners={partners} empty={pg.partnersProduct} compact />

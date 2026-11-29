@@ -391,3 +391,202 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-heading);
 }
+
+/* ── Hero Editorial Görsel Çerçevesi (Video oynatıcı gibi görünmeyen statik mimari vitrin) */
+.heroVisualFrame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--bw-1) solid color-mix(in srgb, var(--c-on-brand) 20%, transparent);
+  background: var(--c-brand);
+  box-shadow: var(--e-3);
+}
+
+.heroVisualImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.heroVisualCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding-block: var(--s-3);
+  padding-inline: var(--s-4);
+  background: color-mix(in srgb, var(--c-brand) 90%, transparent);
+  border-block-start: var(--bw-1) solid color-mix(in srgb, var(--c-on-brand) 14%, transparent);
+  color: var(--c-on-brand);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-label);
+}
+
+.heroSpecPill {
+  padding-block: var(--s-1);
+  padding-inline: var(--s-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-accent-on-brand) 16%, transparent);
+  color: var(--c-accent-on-brand);
+  font-weight: var(--fw-heading);
+}
+
+/* ── Mühendislik & Katalog Görsel Galerisi */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--s-6);
+  margin-block-start: var(--s-6);
+}
+
+.galleryFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: var(--e-1);
+  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.galleryFigure:hover {
+  transform: translateY(-2px);
+  border-color: var(--c-accent);
+}
+
+.galleryImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--c-surface-alt);
+}
+
+.galleryCaption {
+  padding-block: var(--s-4);
+  padding-inline: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.galleryMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+}
+
+.galleryKind {
+  font-weight: var(--fw-heading);
+  color: var(--c-accent);
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+}
+
+.gallerySpec {
+  color: var(--c-muted);
+}
+
+.galleryText {
+  font-size: var(--fs-sm);
+  color: var(--c-heading);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-caption);
+}
+
+/* ── Öne Çıkan İhracat Ürün Kartları (Daire Testere, PCD Elmas, Karbür & Tutucular) */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--s-6);
+  margin-block-start: var(--s-6);
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: var(--e-1);
+}
+
+.productImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-block-end: var(--bw-1) solid var(--c-border);
+}
+
+.productBody {
+  padding-block: var(--s-4);
+  padding-inline: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--s-2);
+}
+
+.productSku {
+  align-self: flex-start;
+  padding-block: var(--s-1);
+  padding-inline: var(--s-2);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface-alt);
+  border: var(--bw-1) solid var(--c-border-strong);
+  color: var(--c-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heading);
+}
+
+.productTitle {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-heading);
+  color: var(--c-heading);
+  line-height: var(--lh-heading);
+}
+
+.productSpecChip {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+  font-weight: var(--fw-label);
+}
+
+.productSummary {
+  font-size: var(--fs-sm);
+  color: var(--c-ink);
+  line-height: var(--lh-body);
+  flex: 1;
+}
+
+.productCta {
+  margin-block-start: var(--s-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--s-2);
+  padding-inline: var(--s-4);
+  border-radius: var(--radius);
+  background: var(--c-brand);
+  color: var(--c-on-brand);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-heading);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.productCta:hover {
+  background: var(--c-accent);
+}

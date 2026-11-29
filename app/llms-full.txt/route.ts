@@ -121,6 +121,15 @@ export function GET(): Response {
     );
   }
 
+  lines.push(
+    "## 5. Industrial Metal Fabrication & Precision Cutting Tools (15 Languages · 165 Pages + Flagship Product Catalog)",
+    `- Image Sitemap: ${BASE}/sitemaps/sitemap-metal.xml`,
+    `- Flagship Products: ${BASE}/en/products/tct-circular-saw-blades | ${BASE}/en/products/pcd-diamond-router-bits | ${BASE}/en/products/cnc-tool-holders-er-collets | ${BASE}/en/products/sheet-metal-laser-fabrication`,
+    "- Core Manufacturing Capabilities (ISO 2768-mK, A.TR 0% EU Duty): Fiber sheet laser cutting, 3D rotary tube/profile laser (tab-and-slot), multi-axis CNC press brake, TIG/MIG/laser welding, special machinery frames, and 75Cr1 OEM circular saw blade bodies.",
+    "- Core Precision Tooling Catalog: 11 TCT circular saw blade series (Ø 80–600 mm; beam saws for Gabbiani/Giben/Selco/Holzma/SCM/Turanlar), 24+ PCD/DIA diamond profile models (incl. Model 17, surfacing & 90° V-groove), solid carbide helical/compression router bits (D 2–20 mm), and balanced HSK63F/ISO30 holders + ER16–ER40 collets.",
+    "",
+  );
+
   return new Response(lines.join("\n"), {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });

@@ -94,6 +94,30 @@
           "name": "Agricultural Machinery & Tractors",
           "keyword": "agricultural machinery manufacturers in Turkey",
           "blurb": "Tractors, implements and farm equipment for different crops and farm sizes."
+        },
+        {
+          "slug": "tct-circular-saw-blades",
+          "name": "TCT Circular Saw Blades & Beam Saw Sets",
+          "keyword": "TCT circular saw blades manufacturer in Turkey",
+          "blurb": "Ø 80–600 mm carbide-tipped panel sizing (beam saw), aluminum/PVC TCG, scoring and multi-rip saw blades."
+        },
+        {
+          "slug": "pcd-diamond-router-bits",
+          "name": "PCD Diamond Router Bits & Profile Cutters",
+          "keyword": "PCD diamond CNC router cutters manufacturer in Turkey",
+          "blurb": "Polycrystalline diamond (DIA/PCD) profile, spoilboard surfacing, 90° V-groove and replaceable-insert CNC cutters."
+        },
+        {
+          "slug": "cnc-tool-holders-er-collets",
+          "name": "HSK63F / ISO30 CNC Tool Holders & ER Collets",
+          "keyword": "HSK63F ISO30 CNC tool holders ER collets Turkey",
+          "blurb": "Balanced high-RPM HSK63F and ISO30 chucks, ER16–ER40 spring collets and solid carbide helical router bits."
+        },
+        {
+          "slug": "sheet-metal-laser-fabrication",
+          "name": "Sheet Metal, Tube Laser & CNC Fabrication",
+          "keyword": "sheet metal laser cutting fabrication in Turkey",
+          "blurb": "Contract fiber laser blanking, 3D rotary tube cutting, CNC press brake bending and TIG/laser welded OEM assemblies."
         }
       ],
       "intro": "_categories/machinery.md"

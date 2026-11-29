@@ -145,6 +145,50 @@ export function GET(): Response {
           },
         ],
       },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/#metal-cutting-tools-fortress`,
+        name: "Bdimexport Contract Metal Fabrication & Precision Cutting Tools (15 Languages)",
+        numberOfItems: 6,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Contract Sheet Metal & 3D Tube Laser Fabrication Hub",
+            url: `${SITE_URL}/en/metal-fabrication`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Industrial Cutting Tools Hub (PCD, TCT & Solid Carbide)",
+            url: `${SITE_URL}/en/cutting-tools`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "TCT Circular Saw Blades Manufacturer in Turkey (Ø 80–600 mm)",
+            url: `${SITE_URL}/en/products/tct-circular-saw-blades`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: "PCD Diamond Router Bits & Profile Cutters (24+ Models)",
+            url: `${SITE_URL}/en/products/pcd-diamond-router-bits`,
+          },
+          {
+            "@type": "ListItem",
+            position: 5,
+            name: "HSK63F / ISO30 CNC Tool Holders & ER16–ER40 Collets",
+            url: `${SITE_URL}/en/products/cnc-tool-holders-er-collets`,
+          },
+          {
+            "@type": "ListItem",
+            position: 6,
+            name: "Sheet Metal, 3D Tube Laser & Welded Assemblies (ISO 2768-mK)",
+            url: `${SITE_URL}/en/products/sheet-metal-laser-fabrication`,
+          },
+        ],
+      },
     ],
   };
 

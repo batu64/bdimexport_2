@@ -1,11 +1,14 @@
+/* eslint-disable @next/next/no-img-element */
 // Ortak 6 Katmanlı B2B Endüstriyel Metal İşleme & Kesici Takımlar Dönüşüm Sayfası Şablonu (15 Dil).
 import Link from "next/link";
 import { Factory, Globe, ShieldCheck } from "lucide-react";
 import Hero from "@/lib/ui/Hero";
+import LoopVideo from "@/lib/ui/motion/LoopVideo";
 import { Section, SectionHeader } from "@/lib/ui/Section";
 import { CORPORATE_ENTITIES, SAP_ARIBA_ID, US_DUNS_NUMBER } from "@/lib/ui/entities";
 import { ORG_ID, SeoJsonLd, SITE_URL, WEBSITE_ID, masterOrganizationNodes } from "@/lib/seo/schema";
 import { getSpecRows } from "@/lib/seo/metal/catalog-specs";
+import { FLAGSHIP_TOOL_PRODUCTS, getPageMediaBundle } from "@/lib/seo/metal/media";
 import type { MetalLocaleUi, MetalPageData } from "@/lib/seo/metal/types";
 import MetalCalculators from "./MetalCalculators";
 import MetalRfqFunnel, { type RfqOptionItem } from "./MetalRfqFunnel";
@@ -25,6 +28,14 @@ export default function MetalPageTemplate({
   const pageUrl = `${SITE_URL}${page.fullPath}`;
   const hubPath = page.track === "metal" ? ui.metalHubPath : ui.toolsHubPath;
   const hubTitle = page.track === "metal" ? ui.metalHubTitle : ui.toolsHubTitle;
+  const mediaBundle = getPageMediaBundle(page);
+  const heroImageUrl = `${SITE_URL}${mediaBundle.heroImage.src}`;
+  const showFlagshipProducts = page.track === "tools" || page.key === "metal-hub" || page.key === "saw-blade-bodies";
+
+  const findTargetHref = (rfqKey: MetalPageData["key"]) => {
+    const match = siblings.find((sb) => sb.key === rfqKey);
+    return match ? `${match.fullPath}#metal-rfq` : "#metal-rfq";
+  };
 
   const crumbs =
     page.slug === ""
@@ -54,6 +65,7 @@ export default function MetalPageTemplate({
       inLanguage: page.locale,
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": `${pageUrl}#service` },
+      primaryImageOfPage: { "@id": `${pageUrl}#hero-image` },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: ["h1", ".lead", "main h2", "main h3"],
@@ -64,6 +76,7 @@ export default function MetalPageTemplate({
       "@id": `${pageUrl}#service`,
       name: page.h1,
       description: page.geoCapsule,
+      image: mediaBundle.gallery.map((g) => `${SITE_URL}${g.src}`),
       ...(page.track === "tools"
         ? {
             brand: { "@type": "Brand", name: "bdimexport" },
@@ -85,6 +98,61 @@ export default function MetalPageTemplate({
         seller: { "@id": ORG_ID },
       },
     },
+    {
+      "@type": "ImageObject",
+      "@id": `${pageUrl}#hero-image`,
+      contentUrl: heroImageUrl,
+      url: heroImageUrl,
+      width: mediaBundle.heroImage.width,
+      height: mediaBundle.heroImage.height,
+      caption: mediaBundle.heroImage.alt,
+      representativeOfPage: true,
+      creator: { "@id": ORG_ID },
+    },
+    ...mediaBundle.gallery.map((g, idx) => ({
+      "@type": "ImageObject",
+      "@id": `${pageUrl}#gallery-${idx + 1}`,
+      contentUrl: `${SITE_URL}${g.src}`,
+      url: `${SITE_URL}${g.src}`,
+      width: g.width,
+      height: g.height,
+      caption: g.alt,
+      creator: { "@id": ORG_ID },
+    })),
+    {
+      "@type": "VideoObject",
+      "@id": `${pageUrl}#ambient-motion`,
+      name: mediaBundle.videoTitle,
+      description: mediaBundle.videoDescription,
+      thumbnailUrl: `${SITE_URL}${mediaBundle.video.posterUrl}`,
+      contentUrl: `${SITE_URL}${mediaBundle.video.contentUrl}`,
+      uploadDate: mediaBundle.video.uploadDate,
+      duration: mediaBundle.video.duration,
+      publisher: { "@id": ORG_ID },
+    },
+    ...(showFlagshipProducts
+      ? [
+          {
+            "@type": "ItemList",
+            "@id": `${pageUrl}#flagship-products`,
+            name: mediaBundle.ui.productsTitle,
+            itemListElement: FLAGSHIP_TOOL_PRODUCTS.map((fp, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              item: {
+                "@type": "Product",
+                name: fp.title[page.locale],
+                description: fp.summary[page.locale],
+                sku: fp.sku,
+                image: `${SITE_URL}${fp.imageSrc}`,
+                brand: { "@type": "Brand", name: "bdimexport" },
+                manufacturer: { "@id": ORG_ID },
+                countryOfOrigin: "TR",
+              },
+            })),
+          },
+        ]
+      : []),
     {
       "@type": "OfferCatalog",
       "@id": `${pageUrl}#catalog`,
@@ -166,6 +234,25 @@ export default function MetalPageTemplate({
         eyebrow={page.eyebrow}
         title={page.h1}
         subtitle={page.subtitle}
+        media={<LoopVideo name={mediaBundle.video.id} desktopOnly />}
+        visual={
+          <figure className={s.heroVisualFrame}>
+            <img
+              src={mediaBundle.heroImage.src}
+              alt={mediaBundle.heroImage.alt}
+              width={mediaBundle.heroImage.width}
+              height={mediaBundle.heroImage.height}
+              className={s.heroVisualImg}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+            <figcaption className={s.heroVisualCaption}>
+              <span>{mediaBundle.heroImage.caption}</span>
+              <span className={s.heroSpecPill}>{mediaBundle.heroImage.specBadge}</span>
+            </figcaption>
+          </figure>
+        }
         primary={{
           id: `cta-metal-${page.locale}-rfq`,
           label: ui.heroPrimaryCta,
@@ -190,6 +277,76 @@ export default function MetalPageTemplate({
           <p className={s.capsuleText}>{page.geoCapsule}</p>
         </div>
       </Section>
+
+      <Section id="visual-showcase" tone="alt">
+        <SectionHeader
+          id="visual-showcase"
+          eyebrow={mediaBundle.ui.galleryEyebrow}
+          title={mediaBundle.ui.galleryTitle}
+          lead={mediaBundle.ui.galleryLead}
+        />
+        <div className={s.galleryGrid}>
+          {mediaBundle.gallery.map((item) => (
+            <figure key={item.id} className={s.galleryFigure}>
+              <img
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                className={s.galleryImg}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className={s.galleryCaption}>
+                <div className={s.galleryMetaRow}>
+                  <span className={s.galleryKind}>{item.kindLabel}</span>
+                  <span className={s.gallerySpec}>{item.specBadge}</span>
+                </div>
+                <p className={s.galleryText}>{item.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
+
+      {showFlagshipProducts && (
+        <Section id="flagship-products">
+          <SectionHeader
+            id="flagship-products"
+            eyebrow={mediaBundle.ui.productsEyebrow}
+            title={mediaBundle.ui.productsTitle}
+            lead={mediaBundle.ui.productsLead}
+          />
+          <div className={s.productGrid}>
+            {FLAGSHIP_TOOL_PRODUCTS.map((fp) => (
+              <article key={fp.sku} className={s.productCard}>
+                <img
+                  src={fp.imageSrc}
+                  alt={`${fp.title[page.locale]} (${fp.specChip}) · bdimexport`}
+                  width={fp.width}
+                  height={fp.height}
+                  className={s.productImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className={s.productBody}>
+                  <span className={s.productSku}>{fp.sku}</span>
+                  <h3 className={s.productTitle}>{fp.title[page.locale]}</h3>
+                  <p className={s.productSpecChip}>{fp.specChip}</p>
+                  <p className={s.productSummary}>{fp.summary[page.locale]}</p>
+                  <Link
+                    href={findTargetHref(fp.rfqKey)}
+                    className={s.productCta}
+                    data-clarity-event={`metal_${page.locale}_sku_${fp.sku}`}
+                  >
+                    {mediaBundle.ui.quoteBtn}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section id="technical-specs" tone="alt">
         <SectionHeader
