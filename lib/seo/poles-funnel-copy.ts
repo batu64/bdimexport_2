@@ -51,6 +51,7 @@ export const POLE_SCHEMA_SPECS = [
   { name: "Hydraulic Pressure & Dry Salt Retention", value: ">=10.5 kg/cm2 hydraulic pressure, 16 kg/m3 dry salt retention, >=75% sapwood penetration" },
   { name: "Pre-Treatment Seasoning Moisture", value: "<=25% max moisture (steam kiln capable down to 10-12%)" },
   { name: "Nominal Breaking Load Range", value: "150 daN to 300+ daN (LV/MV overhead power & telecom lines)" },
+  { name: "Seasoned Unit Weight Range (7m–12m at <=25% Moisture)", value: "7m: ~105-125 kg | 8m: ~135-155 kg | 9m: ~165-185 kg | 10m-11m: ~220-275 kg | 12m: ~295-340 kg" },
 ];
 
 export const FUNNEL_COPY_EN: UtilityPoleFunnelCopy = {
@@ -101,8 +102,10 @@ export const FUNNEL_COPY_EN: UtilityPoleFunnelCopy = {
   ],
   incotermLabel: "3. Preferred Delivery Term (Incoterms 2020)",
   incoterms: ["CIF Destination Port", "CFR Destination Port", "FOB Turkish Port", "EXW Factory Gate"],
-  step3Label: "4. Target African Destination Port (Senegal & Mozambique Priority)",
+  step3Label: "4. Target Africa & MENA Destination Port (Libya, Jordan, Senegal & Mozambique)",
   destinations: [
+    { id: "libya-misrata-tripoli", label: "Libya — Misrata / Tripoli / Benghazi (3–6d)", portSummary: "Misrata / Tripoli / Benghazi / Khoms (3–6d Sea)" },
+    { id: "jordan-aqaba", label: "Jordan — Port of Aqaba / Amman (5–9d)", portSummary: "Port of Aqaba / Zarqa Free Zone (5–9d Sea)" },
     { id: "senegal-dakar", label: "Senegal — Port of Dakar", portSummary: "Port of Dakar (10–14d Sea Transit)" },
     { id: "mozambique-maputo-beira", label: "Mozambique — Maputo / Beira / Nacala", portSummary: "Maputo / Beira / Nacala Ports" },
     { id: "west-africa-abidjan-tema", label: "Côte d'Ivoire / Ghana (Abidjan · Tema)", portSummary: "Abidjan / Tema / Lomé" },

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PoleSpokeTemplate from "@/lib/ui/PoleSpokeTemplate";
 import { FR_POLE_SPOKES } from "@/lib/seo/poles-spokes-fr";
+import { buildPoleSpokeLanguages } from "@/lib/seo/poles-types";
 import { POLE_OG_IMAGE } from "@/lib/seo/poles-funnel-copy";
 import { SITE_URL, defaultOpenGraph } from "@/lib/seo/schema";
 
@@ -17,14 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const spoke = FR_POLE_SPOKES.find((s) => s.slug === slug);
   if (!spoke) return {};
   const url = `${SITE_URL}/en/fr/wooden-utility-poles/${spoke.slug}`;
-  const languages: Record<string, string> = { fr: url };
-  if (spoke.crossAlternates?.en) {
-    languages.en = `${SITE_URL}${spoke.crossAlternates.en}`;
-    languages["x-default"] = `${SITE_URL}${spoke.crossAlternates.en}`;
-  } else {
-    languages["x-default"] = url;
-  }
-  if (spoke.crossAlternates?.ar) languages.ar = `${SITE_URL}${spoke.crossAlternates.ar}`;
+  const languages = buildPoleSpokeLanguages(spoke, SITE_URL);
   return {
     title: { absolute: spoke.metaTitle },
     description: spoke.metaDescription,

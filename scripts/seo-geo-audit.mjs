@@ -261,6 +261,8 @@ const poleSpokePages = [
   "en/wooden-utility-poles/senegal-west-africa.html",
   "en/wooden-utility-poles/mozambique-southern-africa.html",
   "en/wooden-utility-poles/ghana-kenya-tanzania-nigeria.html",
+  "en/wooden-utility-poles/libya-gecol.html",
+  "en/wooden-utility-poles/jordan-jepco-edco.html",
   "en/ar/wooden-utility-poles/libya.html",
   "en/ar/wooden-utility-poles/jordan.html",
   "en/ar/wooden-utility-poles/iraq.html",
@@ -273,13 +275,51 @@ const poleSpokePages = [
   "en/fr/wooden-utility-poles/cote-divoire-cameroun.html",
   "en/fr/wooden-utility-poles/maghreb-algerie-maroc-tunisie.html",
 ];
+for (const polePillarRel of [
+  "en/wooden-utility-poles.html",
+  "en/ar/wooden-utility-poles.html",
+  "en/fr/wooden-utility-poles.html",
+]) {
+  const ph = readOut(polePillarRel);
+  assert.ok(ph.includes('"@type":"AggregateOffer"'), `${polePillarRel}: AggregateOffer şeması eksik`);
+}
 for (const spRel of poleSpokePages) {
   const sh = readOut(spRel);
   const expectedCanonical = `${SITE}/${spRel.replace(/\.html$/, "")}`;
   assert.equal(sh.match(/<link rel="canonical" href="([^"]+)"/)?.[1], expectedCanonical, `${spRel}: canonical hatalı`);
   assert.equal((sh.replace(/<script[\s\S]*?<\/script>/g, "").match(/<h1[ >]/g) ?? []).length, 1, `${spRel}: tek H1 olmalı`);
-  assert.ok(sh.includes('"@type":"VideoObject"') && sh.includes('"@type":"Product"'), `${spRel}: VideoObject/Product şeması eksik`);
+  assert.ok(
+    sh.includes('"@type":"VideoObject"') && sh.includes('"@type":"Product"') && sh.includes('"@type":"AggregateOffer"'),
+    `${spRel}: VideoObject/Product/AggregateOffer şeması eksik`,
+  );
   assert.ok(sh.includes("905394147854") && sh.includes("14-977-6743") && sh.includes("BNO-100000188010374"), `${spRel}: WhatsApp / D-U-N-S / SAP Ariba eksik`);
+}
+// Libya & Jordan bölgesel karşılıklı hreflang denetimi (ar-LY/en-LY ve ar-JO/en-JO)
+for (const libyaPage of ["en/ar/wooden-utility-poles/libya.html", "en/wooden-utility-poles/libya-gecol.html"]) {
+  const lh = readOut(libyaPage);
+  assert.ok(
+    lh.includes(`hrefLang="ar-LY" href="${SITE}/en/ar/wooden-utility-poles/libya"`) ||
+      lh.includes(`hreflang="ar-LY" href="${SITE}/en/ar/wooden-utility-poles/libya"`),
+    `${libyaPage}: ar-LY hreflang eksik`,
+  );
+  assert.ok(
+    lh.includes(`hrefLang="en-LY" href="${SITE}/en/wooden-utility-poles/libya-gecol"`) ||
+      lh.includes(`hreflang="en-LY" href="${SITE}/en/wooden-utility-poles/libya-gecol"`),
+    `${libyaPage}: en-LY hreflang eksik`,
+  );
+}
+for (const jordanPage of ["en/ar/wooden-utility-poles/jordan.html", "en/wooden-utility-poles/jordan-jepco-edco.html"]) {
+  const jh = readOut(jordanPage);
+  assert.ok(
+    jh.includes(`hrefLang="ar-JO" href="${SITE}/en/ar/wooden-utility-poles/jordan"`) ||
+      jh.includes(`hreflang="ar-JO" href="${SITE}/en/ar/wooden-utility-poles/jordan"`),
+    `${jordanPage}: ar-JO hreflang eksik`,
+  );
+  assert.ok(
+    jh.includes(`hrefLang="en-JO" href="${SITE}/en/wooden-utility-poles/jordan-jepco-edco"`) ||
+      jh.includes(`hreflang="en-JO" href="${SITE}/en/wooden-utility-poles/jordan-jepco-edco"`),
+    `${jordanPage}: en-JO hreflang eksik`,
+  );
 }
 for (const pdf of [
   "docs/bdimexport-wooden-electric-poles-datasheet-en.pdf",

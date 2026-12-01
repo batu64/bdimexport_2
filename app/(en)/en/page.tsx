@@ -180,6 +180,60 @@ export default function EnHomePage() {
         </ul>
       </Section>
 
+      <Section id="factory-divisions">
+        <Reveal>
+          <SectionHeader
+            id="factory-divisions"
+            eyebrow="Integrated Direct Manufacturing Lines"
+            title="Factory-Direct Export Divisions (Zero Trading Markups)"
+            lead="Alongside end-to-end China & Türkiye sourcing, Bdimexport operates direct export desks for CNC sheet metal fabrication, industrial PCD/TCT cutting tools, and autoclave-treated wooden electric & telecom poles."
+          />
+        </Reveal>
+        <ul role="list" className={grid.grid}>
+          {[
+            {
+              title: "Wooden Electric & Utility Poles",
+              href: "/en/wooden-utility-poles",
+              desc: "7m–12m autoclave-treated pine utility poles (EN 14229 / BS 1990-1), 140 × 9m pcs/40' HC for utility grids.",
+              Icon: Factory,
+              more: "Explore Hub",
+            },
+            {
+              title: "Libya Wooden Poles (GECOL)",
+              href: "/en/wooden-utility-poles/libya-gecol",
+              desc: "3–6 day container/Ro-Ro transit to Misrata, Tripoli & Benghazi. L/C-ready & oilfield grid compliance.",
+              Icon: Ship,
+              more: "Libya Desk",
+            },
+            {
+              title: "Jordan Wooden Poles (JEPCO)",
+              href: "/en/wooden-utility-poles/jordan-jepco-edco",
+              desc: "BS 1990-1 & EN 14229 wooden electricity poles shipped direct to Aqaba Port & Zarqa Free Zone.",
+              Icon: Ship,
+              more: "Jordan Desk",
+            },
+            {
+              title: "Sheet Metal Fabrication",
+              href: "/en/metal-fabrication",
+              desc: "CNC fiber laser cutting, 3D tube laser, press brake bending & OEM industrial enclosures.",
+              Icon: Factory,
+              more: "Explore Division",
+            },
+            {
+              title: "Industrial Cutting Tools",
+              href: "/en/cutting-tools",
+              desc: "DIA (PCD) router bits, TCT circular saw blades (Ø80–600 mm) & OEM 75Cr1 saw bodies.",
+              Icon: PackageSearch,
+              more: "Explore Division",
+            },
+          ].map((dv, i) => (
+            <Reveal as="li" key={dv.href} index={i % 3}>
+              <Card title={dv.title} href={dv.href} description={dv.desc} icon={<dv.Icon />} more={dv.more} />
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
       <PartnerBand id="partners" badge={h.partners.badge} title={h.partners.title} empty={h.partners.empty} />
 
       <CtaBand

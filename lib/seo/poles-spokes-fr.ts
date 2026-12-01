@@ -293,6 +293,10 @@ export const FR_POLE_SPOKES: PoleSpoke[] = [
     crossAlternates: {
       en: "/en/wooden-utility-poles/senegal-west-africa",
     },
+    regionalAlternates: {
+      "en-SN": "/en/wooden-utility-poles/senegal-west-africa",
+      "fr-SN": "/en/fr/wooden-utility-poles/senegal-senelec",
+    },
   },
   {
     slug: "cote-divoire-cameroun",
@@ -479,6 +483,15 @@ export const FR_POLE_SPOKES: PoleSpoke[] = [
     ],
     crossAlternates: {
       ar: "/en/ar/wooden-utility-poles/algeria-maghreb",
+    },
+    regionalAlternates: {
+      "ar-DZ": "/en/ar/wooden-utility-poles/algeria-maghreb",
+      "ar-MA": "/en/ar/wooden-utility-poles/algeria-maghreb",
+      "ar-TN": "/en/ar/wooden-utility-poles/algeria-maghreb",
+      "ar-EG": "/en/ar/wooden-utility-poles/algeria-maghreb",
+      "fr-DZ": "/en/fr/wooden-utility-poles/maghreb-algerie-maroc-tunisie",
+      "fr-MA": "/en/fr/wooden-utility-poles/maghreb-algerie-maroc-tunisie",
+      "fr-TN": "/en/fr/wooden-utility-poles/maghreb-algerie-maroc-tunisie",
     },
   },
 ];

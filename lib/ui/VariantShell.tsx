@@ -66,7 +66,23 @@ export default function VariantShell({ variant, children }: { variant: EnVariant
       <Footer
         brand="bdimexport"
         tagline={v.tagline}
-        columns={[{ title: v.navLabel, links: [...links, { label: "English", href: "/en" }, { label: "Smart RFQ", href: "/en/rfq" }] }]}
+        columns={[{
+          title: v.navLabel,
+          links: [
+            ...links,
+            ...(variant === "ar"
+              ? [
+                  { label: "أعمدة كهرباء ليبيا (GECOL)", href: "/en/ar/wooden-utility-poles/libya" },
+                  { label: "أعمدة كهرباء الأردن (JEPCO)", href: "/en/ar/wooden-utility-poles/jordan" },
+                  { label: "أعمدة كهرباء العراق", href: "/en/ar/wooden-utility-poles/iraq" },
+                  { label: "أعمدة الجزائر والمغرب", href: "/en/ar/wooden-utility-poles/algeria-maghreb" },
+                  { label: "أسعار الأعمدة والحاويات", href: "/en/ar/wooden-utility-poles/price-and-container-guide" },
+                ]
+              : []),
+            { label: "English", href: "/en" },
+            { label: "Smart RFQ", href: "/en/rfq" },
+          ],
+        }]}
         sites={{ title: v.languages, links: switcherItems("home").map((i) => ({ label: i.label, href: i.href, lang: i.lang, current: i.code === variant })) }}
         entities={{
           title: "BDIMEXPORT",

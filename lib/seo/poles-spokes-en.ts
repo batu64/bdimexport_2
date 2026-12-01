@@ -1,7 +1,238 @@
-// 6 English Africa & Engineering Spoke Pages for Wooden Pole / Wooden Electric Pole Topical Fortress.
+// English Africa, MENA (Libya & Jordan) & Engineering Spoke Pages for Wooden Pole / Wooden Electric Pole Topical Fortress.
 import type { PoleSpoke } from "./poles-types";
 
 export const EN_POLE_SPOKES: PoleSpoke[] = [
+  {
+    slug: "libya-gecol",
+    locale: "en",
+    sku: "BD-POLE-EN-LIBYA",
+    mpn: "BD-POLE-EN-GECOL-LY",
+    metaTitle: "Wooden Electric Poles Libya (GECOL) | Factory CIF Misrata",
+    metaDescription:
+      "Factory-direct 7m–12m treated wooden electric & telecom poles shipped CIF Misrata, Tripoli & Benghazi in 3–6 days for GECOL, LPTIC & Libya oilfield EPCs.",
+    ogLocale: "en_US",
+    areaServed: ["LY"],
+    hubTag: "LIBYA · GECOL & OILFIELDS",
+    hubSummary: "Direct 3–6d Mediterranean shipping to Misrata, Tripoli & Benghazi for GECOL, Hatif Libya & NOC oilfield contractors.",
+    eyebrow: "Priority Mediterranean Corridor #1 — Direct Factory Supply to Libya",
+    h1: "Wooden Electric Poles & Wooden Utility Poles for Libya (GECOL & Oilfield EPCs) — CIF Misrata, Tripoli & Benghazi",
+    subtitle:
+      "Source treated wooden poles directly from our integrated factory in Türkiye with rapid 3 to 6 day sea transit into Port of Misrata, Port of Tripoli, Port of Benghazi, and Port of Khoms — engineered for GECOL power networks, Hatif Libya / LPTIC telecom routes, and desert oilfield camp distribution lines.",
+    heroTrust: [
+      "3–6 Days Direct Container Sailing from Türkiye to Misrata, Tripoli, Benghazi & Khoms",
+      "140 × 9.0m Export Brown Poles / 40' HC (~165–185 kg/pole · Indicative FOB $98–$128)",
+      "GECOL & EN 14229 / BS 1990-1 Class 4 Compliance · L/C Supported · Zero Brokers",
+    ],
+    heroWaText:
+      "Hello Bdimexport Factory Desk, we request a factory-direct CIF Misrata / Tripoli / Benghazi (Libya) quotation for autoclave-treated wooden electric poles (9m brown — 140 pcs/40'HC).",
+    geoCapsuleLabel: "Direct Answer — Importing Wooden Electric Poles to Libya (GECOL & LPTIC)",
+    geoCapsuleAnswer:
+      "Turkish factory-direct wooden electric poles and wooden utility poles reach Misrata, Tripoli, Benghazi, and Khoms (Libya) in 3–6 days by 40' High Cube container, loading 140 × 9.0m export brown autoclave-treated poles per container (weight ~165–185 kg/pole, indicative FOB $98–$128, 16 kg/m³ dry salt retention, ≤25% moisture) compliant with GECOL, Hatif Libya / LPTIC, and Libyan oilfield EPC tenders.",
+    tableEyebrow: "Libyan Ports, GECOL Standards, Weights & Cost Matrix",
+    tableTitle: "Direct Container Specs for Misrata, Tripoli, Benghazi & Libya Oilfields",
+    tableLead:
+      "Select any Libyan port or pole class to configure the CIF container calculator or request an immediate 24-hour proforma invoice.",
+    tableHeaders: ["Libyan Corridor / Utility Sector", "Pole Sizes & Weight (kg)", "40' HC Load & Indicative FOB", "Sea Transit", "Compliance & Payment"],
+    tableRows: [
+      {
+        cells: ["Port of Misrata (Central / South Grid)", "9.0m Brown (~165–185 kg)", "140 pcs · $98–$128 / pole FOB", "3–5 Days Sea", "GECOL Spec · EN 14229 · L/C or T/T"],
+        specId: "9m-brown",
+        destId: "libya-misrata-tripoli",
+        highlight: true,
+        notes: "Libya GECOL CIF Port of Misrata (9.0m Brown — 140/40'HC)",
+        waText: "Hello Bdimexport Factory Desk, please send a 24h CIF Port of Misrata (Libya) proforma for 9.0m Brown GECOL-spec wooden electric poles (140 pcs/40'HC).",
+      },
+      {
+        cells: ["Port of Tripoli & Port of Khoms (West)", "9.0m Brown + 10.5m–11m Green (~220–275 kg)", "95–140 pcs · $98–$178 / pole FOB", "4–6 Days Sea", "Moisture <=25% · Phytosanitary & Origin"],
+        specId: "9m-brown",
+        destId: "libya-misrata-tripoli",
+        notes: "Libya CIF Port of Tripoli / Khoms (9m–11m GECOL)",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Tripoli / Khoms (Libya) for 9m and 11m treated wooden electric poles.",
+      },
+      {
+        cells: ["Port of Benghazi (Eastern Grid & Rebuilds)", "9.0m Brown + 12.0m Green MV (~295–340 kg)", "85–140 pcs · $98–$195 / pole FOB", "3–5 Days Sea", "Confirmed Irrevocable L/C & SGS Ready"],
+        specId: "10m-12m-green-mv",
+        destId: "libya-misrata-tripoli",
+        notes: "Libya CIF Port of Benghazi (9m–12m reconstruction grid)",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Port of Benghazi (Libya) for 9m brown and 12m green MV wooden poles.",
+      },
+      {
+        cells: ["Hatif Libya / LPTIC Fiber & Telecom", "7.0m & 8.0m Telecom (~105–155 kg)", "165–190 pcs · $72–$96 / pole FOB", "3–6 Days Sea", "Clean Dry Surface · Zero Oil Bleeding"],
+        specId: "7m-8m-lv-telecom",
+        destId: "libya-misrata-tripoli",
+        notes: "Libya LPTIC / Hatif Libya 7m–8m telecom poles",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Misrata / Tripoli for 7m & 8m wooden telecom poles for LPTIC / Hatif Libya.",
+      },
+      {
+        cells: ["NOC / Mellitah / Waha / Sirte Oilfield Camps", "10.0m–12.0m Heavy MV (~220–340 kg)", "85–110 pcs · $148–$195 / pole FOB", "3–6 Days Sea", "US Entity BDIMEXPORT LLC (D-U-N-S & SAP Ariba)"],
+        specId: "10m-12m-green-mv",
+        destId: "libya-misrata-tripoli",
+        notes: "Libya oilfield EPC camp overhead distribution poles",
+        waText: "Hello Bdimexport Factory Desk, we need 10m–12m treated wooden power poles for a Libyan oilfield EPC site. Please quote CIF Misrata/Benghazi.",
+      },
+    ],
+    sections: [
+      {
+        badge: "Mediterranean Proximity & Desert Resistance",
+        title: "Why Libyan Utility & Oilfield EPCs Buy Direct From Our Turkish Plant",
+        paragraphs: [
+          "Libyan grid projects face extreme coastal humidity in Tripoli, Misrata, and Benghazi alongside +50 °C Saharan thermal cycling and subterranean termites inland. Pre-seasoning pine timber to <=25% moisture prevents post-installation end-splitting, while full-cell autoclave impregnation (>=10.5 kg/cm² pressure, 16 kg/m³ dry salt retention, >=75% sapwood penetration) delivers 40–50+ year structural life.",
+          "Shipping across the Mediterranean from Izmir or Mersin takes only 3 to 6 days — cutting freight cost and working-capital lockup versus Northern European or South African timber origins.",
+        ],
+        ctaLabel: "Calculate Libya Container Budget Below",
+        specId: "9m-brown",
+        destId: "libya-misrata-tripoli",
+        notes: "Libya CIF Misrata / Tripoli / Benghazi factory budget calculation",
+      },
+      {
+        badge: "L/C Readiness & US Contracting Option",
+        title: "Bank L/C Documentation, SGS Witnessing & Arabic Engineering Dossier",
+        paragraphs: [
+          "Every Libya proforma invoice includes exact container counts, total weight in kg, HS 4403.11 / 4403.21 codes, and itemized export certification ready for Libyan commercial bank Letter of Credit (L/C) opening or T/T wire.",
+          "Contractors requiring international corporate compliance can contract via our Turkish factory (BD Sanayi) or our US entity BDIMEXPORT LLC (D-U-N-S® #14-977-6743 · SAP Ariba® BNO-100000188010374), with an Arabic specification portal at /en/ar/wooden-utility-poles/libya.",
+        ],
+        ctaLabel: "Request Official Libya Proforma Invoice (L/C Ready)",
+        specId: "mixed-tender-boq",
+        destId: "libya-misrata-tripoli",
+        notes: "Requesting L/C-ready Libya proforma invoice",
+      },
+    ],
+    defaultSpecId: "9m-brown",
+    defaultDestId: "libya-misrata-tripoli",
+    faqTitle: "FAQ: Wooden Electric & Utility Poles for Libya (GECOL & LPTIC)",
+    faq: [
+      {
+        q: "How fast do wooden electric poles arrive in Misrata, Tripoli, and Benghazi from Türkiye?",
+        a: "Direct weekly container vessels from Turkish Mediterranean ports reach Port of Misrata, Port of Tripoli, Port of Benghazi, and Port of Khoms in 3 to 6 days at sea.",
+      },
+      {
+        q: "What is the weight and price of a 9m treated wooden electric pole for Libya?",
+        a: "A pre-seasoned (<=25% moisture) 9.0m export brown wooden electric pole weighs approximately 165–185 kg per pole (around 23–25 metric tons for a full 140-pole 40' HC load) with indicative factory FOB pricing of $98–$128 per pole depending on order volume.",
+      },
+      {
+        q: "Do you accept Letter of Credit (L/C) and SGS pre-shipment inspection for Libya?",
+        a: "Yes. We issue L/C-ready proforma invoices within 24 hours and accommodate independent SGS, Bureau Veritas, or Intertek inspection alongside live 3-minute WhatsApp plant video calls.",
+      },
+    ],
+    crossAlternates: {
+      ar: "/en/ar/wooden-utility-poles/libya",
+    },
+    regionalAlternates: {
+      "en-LY": "/en/wooden-utility-poles/libya-gecol",
+      "ar-LY": "/en/ar/wooden-utility-poles/libya",
+    },
+  },
+  {
+    slug: "jordan-jepco-edco",
+    locale: "en",
+    sku: "BD-POLE-EN-JORDAN",
+    mpn: "BD-POLE-EN-JEPCO-JO",
+    metaTitle: "Wooden Electric Poles Jordan (JEPCO & EDCO) | CIF Aqaba",
+    metaDescription:
+      "Factory-direct BS 1990-1 & EN 14229 wooden electric and telecom poles shipped CIF Port of Aqaba & Zarqa Free Zone (5–9d) for JEPCO, EDCO & IDECO tenders.",
+    ogLocale: "en_US",
+    areaServed: ["JO"],
+    hubTag: "JORDAN · JEPCO / EDCO / IDECO",
+    hubSummary: "BS 1990-1 & EN 14229 wooden poles CIF Port of Aqaba & Zarqa Free Zone (5–9d) for JEPCO, EDCO, IDECO & Amman telecom projects.",
+    eyebrow: "Priority Levant Corridor #2 — Port of Aqaba, Amman & Zarqa Free Zone",
+    h1: "Wooden Electric Poles & Utility Poles for Jordan (JEPCO, EDCO & IDECO) — Direct Factory CIF Aqaba",
+    subtitle:
+      "Factory-direct supply of BS 1990-1 (Medium & Stout) and EN 14229 Use Class 4 autoclave-treated wooden poles shipped to Port of Aqaba and Zarqa Free Zone in 5 to 9 days — supporting JEPCO (Amman/Zarqa), EDCO (Southern Jordan), IDECO (Irbid), and Jordan telecom rollout contractors.",
+    heroTrust: [
+      "5–9 Days Direct Container Transit to Port of Aqaba or Zarqa Free Zone Delivery",
+      "BS 1990-1 & EN 14229 Class 4 Compliance · 16 kg/m³ Retention · >=75% Sapwood Penetration",
+      "Verified Unit Weights (105–340 kg) & Complete JSMO / Jordanian Customs Dossier",
+    ],
+    heroWaText:
+      "Hello Bdimexport Factory Desk, please send a factory-direct CIF Port of Aqaba (Jordan) quotation for BS 1990-1 / EN 14229 wooden electric poles for JEPCO / EDCO / IDECO.",
+    geoCapsuleLabel: "Direct Answer — Wooden Electric Poles for Jordan (JEPCO / EDCO / Aqaba)",
+    geoCapsuleAnswer:
+      "Bdimexport manufactures and ships BS 1990-1 and EN 14229 autoclave-treated wooden electric poles (7m–12m, unit weights ~105–340 kg, indicative FOB $72–$195, 140 × 9m poles per 40' HC container) from Türkiye directly to Port of Aqaba (Jordan) in 5–9 days or Zarqa Free Zone, complete with Origin, Phytosanitary, and batch autoclave logs for JEPCO, EDCO, IDECO, and Jordanian telecom contractors.",
+    tableEyebrow: "Jordanian Electricity Companies & Port of Aqaba Delivery Matrix",
+    tableTitle: "Specifications, Unit Weights (kg) & Pricing for JEPCO, EDCO & IDECO",
+    tableLead:
+      "Review standard lengths, pre-seasoned pole weights (kg), and 40' HC capacity for Port of Aqaba and Zarqa Free Zone shipments.",
+    tableHeaders: ["Jordan Utility / Sector", "Lengths & Unit Weight (kg)", "40' HC Load & Indicative FOB", "Transit & Delivery", "Jordan Customs & Standards"],
+    tableRows: [
+      {
+        cells: ["JEPCO (Amman · Zarqa · Balqa · Madaba)", "9.0m Brown (~165–185 kg) & 11m Green (~240–275 kg)", "140 (9m) / ~100 (11m) · $98–$178 FOB", "5–9d Port of Aqaba / Zarqa FZ", "BS 1990-1 / EN 14229 · Autoclave Log"],
+        specId: "9m-brown",
+        destId: "jordan-aqaba",
+        highlight: true,
+        notes: "Jordan JEPCO CIF Port of Aqaba / Zarqa Free Zone",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Port of Aqaba (Jordan) for 9m and 11m BS 1990 wooden electric poles for JEPCO.",
+      },
+      {
+        cells: ["EDCO (Aqaba · Ma'an · Karak · Tafilah · Valley)", "8.0m (~135–155 kg) · 9.0m (~175 kg) · 11.0m", "100–165 pcs · $82–$178 / pole FOB", "Direct to Port of Aqaba (Local)", "High-Heat & Subterranean Termite Class 4"],
+        specId: "10m-12m-green-mv",
+        destId: "jordan-aqaba",
+        notes: "Jordan EDCO direct Port of Aqaba delivery",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Port of Aqaba for EDCO distribution wooden electric poles (8m/9m/11m).",
+      },
+      {
+        cells: ["IDECO (Irbid · Mafraq · Jerash · Ajloun)", "7.0m (~105–125 kg) · 8.0m · 9.0m", "140–185 pcs · $72–$128 / pole FOB", "5–9d Aqaba + Inland Truck", "JSMO / Phytosanitary & Cert. of Origin"],
+        specId: "7m-8m-lv-telecom",
+        destId: "jordan-aqaba",
+        notes: "Jordan IDECO & Northern grid wooden poles",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Aqaba for 7m–9m wooden utility & telecom poles for IDECO / northern Jordan.",
+      },
+      {
+        cells: ["Jordan Fiber-Optic & Telecom Tenders", "7.0m & 8.0m Brown / Green (~105–155 kg)", "165–190 pcs · $72–$96 / pole FOB", "5–9d Port of Aqaba", "Clean Non-Bleeding Surface · SGS Ready"],
+        specId: "7m-8m-lv-telecom",
+        destId: "jordan-aqaba",
+        notes: "Jordan telecom & fiber-optic 7m–8m poles",
+        waText: "Hello Bdimexport Factory Desk, please quote CIF Aqaba for 7m & 8m clean dry autoclave telecom poles for Jordan.",
+      },
+    ],
+    sections: [
+      {
+        badge: "Fast Port of Aqaba & Zarqa Free Zone Customs",
+        title: "Complete JSMO, Origin & Autoclave Compliance for Jordanian Contractors",
+        paragraphs: [
+          "Every Jordan container includes authenticated Turkish Certificate of Origin, Phytosanitary Certificate, individual chalk-numbered pole tally packing list (exact pole weight & m³ volume per bundle), and full autoclave charge cycle printouts required by Jordanian Customs and JSMO inspectors at Aqaba and Zarqa Free Zone.",
+        ],
+        ctaLabel: "Request CIF Port of Aqaba Proforma (24h)",
+        specId: "9m-brown",
+        destId: "jordan-aqaba",
+        notes: "Requesting CIF Port of Aqaba proforma for Jordan",
+      },
+      {
+        badge: "Direct Plant Verification Before PO",
+        title: "Live 3-Minute Factory Video Walkthrough & SGS/BV Bore-Core Testing",
+        paragraphs: [
+          "Jordanian procurement managers can inspect seasoned pine logs, autoclave pressure cylinders, and increment-borer sapwood penetration checks via a live 3-minute WhatsApp video call or independent SGS/Bureau Veritas audit prior to vessel departure from Türkiye.",
+        ],
+        ctaLabel: "Submit Your Jordan Utility BOQ Schedule",
+        specId: "mixed-tender-boq",
+        destId: "jordan-aqaba",
+        notes: "Jordan multi-length utility tender BOQ",
+      },
+    ],
+    defaultSpecId: "9m-brown",
+    defaultDestId: "jordan-aqaba",
+    faqTitle: "FAQ: Wooden Electric Poles for Jordan (JEPCO, EDCO, IDECO & Aqaba)",
+    faq: [
+      {
+        q: "What is the unit weight of a seasoned wooden electric pole shipped to Jordan?",
+        a: "At <=25% pre-treatment moisture, typical unit weights are ~105–125 kg (7.0m), ~135–155 kg (8.0m), ~165–185 kg (9.0m standard export), ~220–275 kg (10m–11m MV), and ~295–340 kg (12.0m heavy MV) — keeping a full 140-pole 9m 40' HC container within legal highway axle limits out of Aqaba.",
+      },
+      {
+        q: "How long does container delivery take from Türkiye to Port of Aqaba?",
+        a: "Container transit from Turkish Mediterranean ports to Port of Aqaba takes 5 to 9 days at sea, with Zarqa Free Zone and L/C or T/T payment options available.",
+      },
+      {
+        q: "Can we view the Arabic specification dossier for Jordanian tender committees?",
+        a: "Yes — our complete Arabic JEPCO/EDCO/IDECO technical guide and container calculator is published at /en/ar/wooden-utility-poles/jordan alongside a printable PDF technical datasheet.",
+      },
+    ],
+    crossAlternates: {
+      ar: "/en/ar/wooden-utility-poles/jordan",
+    },
+    regionalAlternates: {
+      "en-JO": "/en/wooden-utility-poles/jordan-jepco-edco",
+      "ar-JO": "/en/ar/wooden-utility-poles/jordan",
+    },
+  },
   {
     slug: "price-and-container-calculator",
     locale: "en",
@@ -447,6 +678,10 @@ export const EN_POLE_SPOKES: PoleSpoke[] = [
     ],
     crossAlternates: {
       fr: "/en/fr/wooden-utility-poles/senegal-senelec",
+    },
+    regionalAlternates: {
+      "en-SN": "/en/wooden-utility-poles/senegal-west-africa",
+      "fr-SN": "/en/fr/wooden-utility-poles/senegal-senelec",
     },
   },
   {

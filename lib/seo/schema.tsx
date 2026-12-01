@@ -276,6 +276,7 @@ export function buildProductFunnelGraph(opts: {
     duration?: string;
   };
   specs?: { name: string; value: string }[];
+  priceRange?: { lowPrice: string; highPrice: string; offerCount?: string; priceCurrency?: string };
   areaServed: string[];
   crumbs: { name: string; url: string }[];
   faq: { q: string; a: string }[];
@@ -294,6 +295,7 @@ export function buildProductFunnelGraph(opts: {
     images,
     video,
     specs = [],
+    priceRange,
     areaServed,
     crumbs,
     faq,
@@ -338,14 +340,26 @@ export function buildProductFunnelGraph(opts: {
             })),
           }
         : {}),
-      offers: {
-        "@type": "Offer",
-        url: `${url}#rfq`,
-        availability: "https://schema.org/InStock",
-        priceCurrency: "USD",
-        seller: { "@id": ORG_ID },
-        areaServed: areaServed.map((c) => ({ "@type": "Country", name: c })),
-      },
+      offers: priceRange
+        ? {
+            "@type": "AggregateOffer",
+            url: `${url}#rfq`,
+            lowPrice: priceRange.lowPrice,
+            highPrice: priceRange.highPrice,
+            offerCount: priceRange.offerCount ?? "6",
+            priceCurrency: priceRange.priceCurrency ?? "USD",
+            availability: "https://schema.org/InStock",
+            seller: { "@id": ORG_ID },
+            areaServed: areaServed.map((c) => ({ "@type": "Country", name: c })),
+          }
+        : {
+            "@type": "Offer",
+            url: `${url}#rfq`,
+            availability: "https://schema.org/InStock",
+            priceCurrency: "USD",
+            seller: { "@id": ORG_ID },
+            areaServed: areaServed.map((c) => ({ "@type": "Country", name: c })),
+          },
     },
     {
       "@type": "Service",

@@ -21,10 +21,10 @@ const PAGE_PATH = "wooden-utility-poles";
 const PAGE_URL = `${SITE_URL}/en/${PAGE_PATH}`;
 const OG_IMG = `${SITE_URL}/media/poles/wooden-utility-poles-og.webp`;
 
-// ≤ 60 chars (56 chars) & 120–158 chars (156 chars) SEO_PLAYBOOK §3 compliant
-const META_TITLE = "Wooden Utility & Electricity Poles Manufacturer | Africa";
+// <= 60 chars (53 chars) & 120–158 chars (157 chars) SEO_PLAYBOOK §3 compliant
+const META_TITLE = "Wooden Electric Poles & Utility Poles | Africa & MENA";
 const META_DESC =
-  "Factory-direct 7m-12m CCA & autoclave treated wood utility, electricity and telecom poles from Türkiye to Senegal & Mozambique. US D-U-N-S & SAP Ariba.";
+  "Factory-direct 7m-12m autoclave treated wooden electric, utility & telecom poles from Türkiye to Libya, Jordan, Senegal & Mozambique. US D-U-N-S & SAP Ariba.";
 
 export const metadata: Metadata = {
   title: { absolute: META_TITLE },
@@ -40,6 +40,18 @@ export const metadata: Metadata = {
 };
 
 const CORRIDORS_EN = [
+  {
+    id: "libya-jordan-mena",
+    priority: true,
+    badge: "Fast-Track Hub — Libya & Jordan (MENA)",
+    transit: "3–6 Days Direct Sea Transit to Misrata / Aqaba",
+    title: "Libya (GECOL / Oilfields) & Jordan (JEPCO / EDCO / IDECO) Corridor",
+    desc: "Rapid 3–6 day container & Ro-Ro supply from Türkiye to Misrata, Tripoli, Benghazi, and Aqaba Port. Factory-direct 7m–12m EN 14229 & BS 1990-1 autoclave poles (140 × 9m pcs/40' HC, 165–205 kg avg) with L/C-ready D-U-N-S, Euro.1/Origin, and pre-shipment SGS/BV inspection.",
+    ports: ["Misrata / Tripoli (Libya)", "Benghazi (Libya)", "Port of Aqaba / Zarqa FZ (Jordan)"],
+    cta: "Get Factory CIF Libya / Jordan Quote on WhatsApp",
+    waText:
+      "Hello Bdimexport Factory Desk, we request factory-direct CIF Misrata/Tripoli (Libya) or CIF Aqaba (Jordan) pricing for autoclave-treated wooden electric poles (9m — 140 pcs per 40' HC).",
+  },
   {
     id: "senegal",
     priority: true,
@@ -167,9 +179,9 @@ const DIMENSION_ROWS_EN = [
     buttDia: "Ø 18 – 20 cm",
     treatment: "Export Brown or Green",
     capacity: "~180 – 195 poles",
-    usage: "Telecom drop/backhaul lines, rural LV service connections",
+    usage: "Telecom drop/backhaul lines, rural LV service connections · ~105–125 kg/pole",
     specId: "7m-8m-lv-telecom",
-    notes: "7.0m LV/Telecom Pole (Top Ø11-13cm / Butt Ø18-20cm — ~185 pcs/40'HC)",
+    notes: "7.0m LV/Telecom Pole (~105-125 kg/pole, Top Ø11-13cm / Butt Ø18-20cm — ~185 pcs/40'HC)",
     waText:
       "Hello Bdimexport Factory Desk, please send factory-direct CIF/FOB container pricing for 7.0m autoclave-treated wooden utility/telecom poles (~185 pcs per 40' HC).",
   },
@@ -179,9 +191,9 @@ const DIMENSION_ROWS_EN = [
     buttDia: "Ø 20 – 22 cm",
     treatment: "Export Brown or Green",
     capacity: "~155 – 170 poles",
-    usage: "Low-voltage (LV) rural electrification & street lighting",
+    usage: "Low-voltage (LV) rural electrification & street lighting · ~130–160 kg/pole",
     specId: "7m-8m-lv-telecom",
-    notes: "8.0m LV Distribution Pole (Top Ø12-14cm / Butt Ø20-22cm — ~165 pcs/40'HC)",
+    notes: "8.0m LV Distribution Pole (~130-160 kg/pole, Top Ø12-14cm / Butt Ø20-22cm — ~165 pcs/40'HC)",
     waText:
       "Hello Bdimexport Factory Desk, please send factory-direct CIF/FOB container pricing for 8.0m autoclave-treated wooden utility poles (~165 pcs per 40' HC).",
   },
@@ -191,10 +203,10 @@ const DIMENSION_ROWS_EN = [
     buttDia: "Ø 22 – 23 cm",
     treatment: "Export Brown (Most Popular) or Green",
     capacity: "140 poles (Verified Tally)",
-    usage: "Standard African LV/MV distribution & fiber-optic corridors",
+    usage: "Standard Libya/Jordan/Africa LV/MV distribution & fiber corridors · ~165–205 kg/pole",
     specId: "9m-brown",
     flagship: true,
-    notes: "9.0m Export Brown Utility Pole (140 pcs per 40' HC container)",
+    notes: "9.0m Export Brown Utility Pole (~165-205 kg/pole, 140 pcs per 40' HC container)",
     waText:
       "Hello Bdimexport Factory Desk, please send factory-direct CIF/FOB container pricing for 9.0m Export Brown wooden utility poles (140 pcs per 40' HC).",
   },
@@ -204,9 +216,9 @@ const DIMENSION_ROWS_EN = [
     buttDia: "Ø 24 – 27 cm",
     treatment: "Green Autoclave Exclusively",
     capacity: "~95 – 110 poles",
-    usage: "Medium-voltage (11kV / 33kV) feeders & highway crossings",
+    usage: "Medium-voltage (11kV / 33kV) feeders & highway crossings · ~215–285 kg/pole",
     specId: "10m-12m-green-mv",
-    notes: "10m–11m Green Autoclave MV Pole (~100 pcs per 40' HC)",
+    notes: "10m–11m Green Autoclave MV Pole (~215-285 kg/pole, ~100 pcs per 40' HC)",
     waText:
       "Hello Bdimexport Factory Desk, please send factory-direct CIF/FOB container pricing for 10m–11m Green Autoclave medium-voltage wooden utility poles (~100 pcs per 40' HC).",
   },
@@ -216,9 +228,9 @@ const DIMENSION_ROWS_EN = [
     buttDia: "Ø 26 – 30 cm",
     treatment: "Green Autoclave Exclusively",
     capacity: "~80 – 90 poles (special stowage)",
-    usage: "Heavy-duty MV distribution backbones & substation approaches",
+    usage: "Heavy-duty MV distribution backbones & substation approaches · ~285–340 kg/pole",
     specId: "10m-12m-green-mv",
-    notes: "12.0m Heavy-Duty Green Autoclave MV Pole (~85 pcs per 40' HC)",
+    notes: "12.0m Heavy-Duty Green Autoclave MV Pole (~285-340 kg/pole, ~85 pcs per 40' HC)",
     waText:
       "Hello Bdimexport Factory Desk, please send factory-direct CIF/FOB container pricing for 12.0m heavy-duty Green Autoclave wooden utility poles (~85 pcs per 40' HC).",
   },
@@ -272,8 +284,10 @@ const FUNNEL_COPY_EN: UtilityPoleFunnelCopy = {
   ],
   incotermLabel: "3. Preferred Delivery Term (Incoterms 2020)",
   incoterms: ["CIF Destination Port", "CFR Destination Port", "FOB Turkish Port", "EXW Factory Gate"],
-  step3Label: "4. Target African Destination Port (Senegal & Mozambique Priority)",
+  step3Label: "4. Target Destination Port (Libya, Jordan, Senegal & Mozambique Priority)",
   destinations: [
+    { id: "libya-misrata-tripoli", label: "Libya — Misrata / Tripoli / Benghazi", portSummary: "Misrata / Tripoli / Benghazi (3–6d Transit)" },
+    { id: "jordan-aqaba", label: "Jordan — Port of Aqaba (JEPCO / EDCO)", portSummary: "Port of Aqaba (4–7d Transit)" },
     { id: "senegal-dakar", label: "Senegal — Port of Dakar", portSummary: "Port of Dakar (10–14d Sea Transit)" },
     { id: "mozambique-maputo-beira", label: "Mozambique — Maputo / Beira / Nacala", portSummary: "Maputo / Beira / Nacala Ports" },
     { id: "west-africa-abidjan-tema", label: "Côte d'Ivoire / Ghana (Abidjan · Tema)", portSummary: "Abidjan / Tema / Lomé" },
@@ -364,7 +378,8 @@ export default function EnWoodenUtilityPolesPage() {
     images: POLE_GALLERY_IMAGES,
     video: POLE_VIDEO_META.en,
     specs: POLE_SCHEMA_SPECS,
-    areaServed: ["SN", "MZ", "GH", "CI", "KE", "TZ", "NG", "ZA", "LY", "JO"],
+    priceRange: { lowPrice: "72", highPrice: "195", offerCount: "6", priceCurrency: "USD" },
+    areaServed: ["LY", "JO", "SN", "MZ", "GH", "CI", "KE", "TZ", "NG", "ZA"],
     crumbs: [
       { name: "Global Home", url: `${SITE_URL}/en` },
       { name: "Products", url: `${SITE_URL}/en/products` },
@@ -423,9 +438,9 @@ export default function EnWoodenUtilityPolesPage() {
 
       <Hero
         id="poles-en-hero"
-        eyebrow="Factory-Direct Export (Zero Middlemen) · Senegal (Dakar) · Mozambique (Maputo / Beira / Nacala) & Sub-Saharan Africa"
-        title="Autoclave-Impregnated Wooden Electric & Telecom Poles — Shipped Direct from Our Integrated Plant"
-        subtitle="Source 7m to 12m lathe-turned, vacuum-pressure impregnated wooden utility poles directly from our production line in Türkiye. Verified 140 × 9m poles per 40' HC container, engineered with 16 kg/m³ dry salt retention for 40–50+ year tropical termite and grid durability."
+        eyebrow="Factory-Direct Export (Zero Middlemen) · Libya (Misrata/Tripoli) · Jordan (Aqaba) · Senegal (Dakar) · Mozambique"
+        title="Autoclave-Impregnated Wooden Electric & Telecom Poles — Direct Factory Supply"
+        subtitle="Source 7m to 12m lathe-turned, vacuum-pressure impregnated wooden utility poles directly from Türkiye for GECOL, JEPCO/EDCO, SENELEC & EDM grids. Verified 140 × 9m poles (165–205 kg avg) per 40' HC container, engineered with 16 kg/m³ retention for 40–50+ year service life."
         primary={{
           id: "cta-pole-en-hero-calc",
           label: "Calculate Containers & Get Factory Quote",

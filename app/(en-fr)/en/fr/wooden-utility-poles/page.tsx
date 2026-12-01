@@ -361,6 +361,7 @@ export default function FrWoodenUtilityPolesPage() {
     images: POLE_GALLERY_IMAGES,
     video: POLE_VIDEO_META.fr,
     specs: POLE_SCHEMA_SPECS,
+    priceRange: { lowPrice: "72", highPrice: "195", offerCount: "6", priceCurrency: "USD" },
     areaServed: ["SN", "CI", "CM", "BJ", "TG", "GN", "ML", "MA", "DZ", "TN"],
     crumbs: [
       { name: "Accueil FR", url: `${SITE_URL}/en/fr` },

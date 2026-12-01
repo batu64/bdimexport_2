@@ -113,6 +113,7 @@ export default function PoleSpokeTemplate({
     images: POLE_GALLERY_IMAGES,
     video: videoMeta,
     specs: POLE_SCHEMA_SPECS,
+    priceRange: { lowPrice: "72", highPrice: "195", offerCount: "6", priceCurrency: "USD" },
     areaServed: spoke.areaServed,
     crumbs: [
       { name: ui.homeName, url: ui.homeUrl },

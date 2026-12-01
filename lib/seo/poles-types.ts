@@ -50,4 +50,37 @@ export type PoleSpoke = {
   faqTitle: string;
   faq: { q: string; a: string }[];
   crossAlternates?: Partial<Record<PoleSpokeLocale, string>>; // Karşılık gelen dilin tam yolu (örn. "/en/fr/wooden-utility-poles/senegal-senelec")
+  regionalAlternates?: Record<string, string>; // Bölgesel BCP-47 etiketleri (örn. "ar-LY", "en-LY", "ar-JO", "en-JO")
 };
+
+export function buildPoleSpokeLanguages(spoke: PoleSpoke, siteUrl = "https://bdimexport.com"): Record<string, string> {
+  const prefix =
+    spoke.locale === "ar"
+      ? "/en/ar/wooden-utility-poles"
+      : spoke.locale === "fr"
+        ? "/en/fr/wooden-utility-poles"
+        : "/en/wooden-utility-poles";
+  const selfUrl = `${siteUrl}${prefix}/${spoke.slug}`;
+  const languages: Record<string, string> = { [spoke.locale]: selfUrl };
+
+  if (spoke.crossAlternates?.en) {
+    const enUrl = `${siteUrl}${spoke.crossAlternates.en}`;
+    languages.en = enUrl;
+    languages["x-default"] = enUrl;
+  } else if (spoke.locale === "en") {
+    languages["x-default"] = selfUrl;
+  } else if (spoke.crossAlternates?.ar) {
+    languages["x-default"] = `${siteUrl}${spoke.crossAlternates.ar}`;
+  } else {
+    languages["x-default"] = selfUrl;
+  }
+
+  if (spoke.crossAlternates?.ar) languages.ar = `${siteUrl}${spoke.crossAlternates.ar}`;
+  if (spoke.crossAlternates?.fr) languages.fr = `${siteUrl}${spoke.crossAlternates.fr}`;
+
+  for (const [tag, relPath] of Object.entries(spoke.regionalAlternates ?? {})) {
+    languages[tag] = `${siteUrl}${relPath}`;
+  }
+
+  return languages;
+}
